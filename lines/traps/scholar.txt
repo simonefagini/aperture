@@ -1,6 +1,6 @@
 # Traps & Defences (Black): defence and traps against the Scholar's Mate attack. Every line is one board: all the moves from the start, SAN.
 # Source: https://lichess.org/study/XiAnMI2T
-# See data/legend.txt for the syntax.
+# See lines/legend.txt for the syntax.
 @preview 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 {[%cal Rf3f6, Gc6d4L]}
 
 1. e4 e5 2. Qh5 {The queen comes out early, eyeing **e5** and **f7**.<br>Mostly referred to as the [Danvers Opening (ECO C20)](https://www.365chess.com/eco/C20).[%cal Rh5e5, Rh5f7]}

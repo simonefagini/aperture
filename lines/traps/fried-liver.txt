@@ -1,6 +1,6 @@
 # Traps & Defences (Black): defence against the Fried Liver attack, the Knight d4 trap. Every line is one board: all the moves from the start, SAN.
 # Source: https://lichess.org/study/p0H2Rjz9/QPODeL5r
-# See data/legend.txt for the syntax.
+# See lines/legend.txt for the syntax.
 @preview 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 {[%cal Rg5f7L, Gc6d4L]}
 
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 {The Fried Liver attack: the knight and bishop both aim at **f7**. [%cal Rg5f7L, Rc4f7]}

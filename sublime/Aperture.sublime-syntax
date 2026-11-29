@@ -1,6 +1,6 @@
 %YAML 1.2
 ---
-# Syntax highlighting for aperture data files (data/*/*.txt) in Sublime Text.
+# Syntax highlighting for aperture line files (lines/*/*.txt) in Sublime Text.
 # Install: copy this file into Sublime's Packages/User folder (Preferences > Browse Packages...),
 # then pick "Aperture" from the syntax menu at the bottom right of the window.
 # It only colours the notation with regular expressions; it does not check that moves are legal.

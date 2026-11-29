@@ -1,4 +1,4 @@
-LEGEND: how to write a line in a data file (e.g. data/london/main.txt)
+LEGEND: how to write a line in a line file (e.g. lines/london/main.txt)
 ==========================================
 
 1. A LINE IS A BOARD
