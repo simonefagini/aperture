@@ -29,7 +29,7 @@ Everything happens in your browser. The screenshot is never uploaded anywhere. T
 To change a line, edit its text file in `lines/`. The HTML files in `pages/` only display those files; you need them just when adding a new variation.
 
 - To add a variation: write its line file and its tree page (copy `pages/london-main.html`), then add a line to `OPENINGS` in `js/chooser.js`.
-- Lines live in plain text files such as `lines/london/main.txt`: SAN moves, one line per row, optional move numbers (`1. d4 d5 2. Bf4`), and an optional `{comment}` after the last move. `lines/legend.txt` describes the full syntax.
+- Lines live in plain text files such as `lines/london/main.txt`: SAN moves, one line per row, optional move numbers (`1. d4 d5 2. Bf4`), and an optional `{comment}` after the last move. `lines/legend.md` describes the full syntax.
 - Write `@empty` on its own line under a line (or at the end of its moves, e.g. `d4 d5 Bf4 Nf6 e3 @empty`) to add a faded, empty board below it, suggesting the line goes on. It is ignored if a reply to that line is listed.
 - A mistake in a line file (illegal move, wrong move number, bad mark) shows on the page, with the line and the culprit marked.
 - To see a tree from Black's side, put `data-orientation="black"` on `<body>` in the page.
