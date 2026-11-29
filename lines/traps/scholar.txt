@@ -1,6 +1,4 @@
 # Traps & Defences (Black): defence and traps against the Scholar's Mate attack. Every line is one board: all the moves from the start, SAN.
-# Source: https://lichess.org/study/XiAnMI2T
-# See lines/legend.md for the syntax.
 @preview 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 {[%cal Rf3f6, Gc6d4L]}
 
 1. e4 e5 2. Qh5 {The queen comes out early, eyeing **e5** and **f7**.<br>Mostly referred to as the [Danvers Opening (ECO C20)](https://www.365chess.com/eco/C20).[%cal Rh5e5, Rh5f7]}
@@ -11,4 +9,10 @@
 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 {**3...g6** kicks the queen away and gains a tempo. [%cal Rg6h5]}
 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 {The queen retreats, keeping the idea of mate on **f7**.<br>White has moved the queen a lot while Black develops. [%cal Rf3f7, Rc4f7]}
 ~ 1. e4 e5 2. Qf3?! {Referred to as the Napoleon Opening, it is a variation where the position of the queen poses no impediments to Black's development. **2...Nf6** is still the best reply.[%cal Gg8f6L]}
-1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 {Black develops and blocks the f-file: **Qxf7#** is no longer possible. The idea **...Nd4** hits the queen and **c2**. White's usual tries are **5.g4** and **5.Qb3**. [%cal Rf3f6, Bd8f6, Gc6d4L]} @empty
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 {Black develops and blocks the f-file: **Qxf7#** is no longer possible. The idea **...Nd4** hits the queen and **c2**. White's usual tries are **5.g4** and **5.Qb3**. [%cal Rf3f6, Bd8f6, Gc6d4L]} 
+
+~ 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. Ne2 {**Ne2** is the most solid move for White. Basically equal position here. Black has different moves: **Na5** attacking the bishop in **c4**, **d6** defending **e5** and opening the diagonal for the white-square bishop and **Bg7** preparing for castling. [%cal Gc6a5L, Gd7d6, Gf8g7]}
+
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. 
+
+@empty
