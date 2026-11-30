@@ -21,6 +21,38 @@ function makeFigure(node, flipped) {
   return fig;
 }
 
+// The comment of a side board can be small or cut off on a narrow screen: this button opens the board with its comment
+// in a larger window (click outside it, the cross or Esc to close).
+function expandButton(node, flipped) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "expand";
+  b.setAttribute("aria-label", "open larger");
+  b.title = "open larger";
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+  b.addEventListener("click", e => { e.stopPropagation(); openLarger(node, flipped); });
+  return b;
+}
+
+function openLarger(node, flipped) {
+  const dlg = document.createElement("dialog");
+  dlg.className = "larger";
+  const box = document.createElement("div");
+  box.appendChild(makeFigure(node, flipped));
+  if (node.comment) box.appendChild(note(node.comment, "below"));
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "expand close";
+  close.setAttribute("aria-label", "close");
+  close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  close.addEventListener("click", () => dlg.close());
+  dlg.append(close, box);
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });   // a click on the backdrop
+  dlg.addEventListener("close", () => dlg.remove());
+  document.body.appendChild(dlg);
+  dlg.showModal();
+}
+
 function note(text, side) {
   const p = document.createElement("p");
   p.className = `note ${side}`;
@@ -64,7 +96,11 @@ function block(node, side, flipped, branching) {
     for (const a of list) {
       const f = makeFigure(a, flipped);
       f.classList.add("aside");
-      if (a.comment) f.appendChild(note(a.comment, "below"));              // under its own board
+      if (a.comment) {                                                     // under its own board
+        const n = note(a.comment, "below");
+        n.appendChild(expandButton(a, flipped));                           // a little button: read it bigger
+        f.appendChild(n);
+      }
       col.appendChild(f);
     }
     main.appendChild(col);
@@ -176,6 +212,7 @@ function enableKeys() {
   }
 
   addEventListener("keydown", e => {
+    if (document.querySelector("dialog[open]")) return;   // the larger board is open: the keys are not for the tree
     const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
     if (!step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const target = figs[figs.indexOf(current()) + step];
