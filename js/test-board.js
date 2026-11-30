@@ -1,4 +1,4 @@
-import { parse, board, showError } from "./board.js?v=61";
+import { parse, board, showError } from "./board.js?v=62";
 
 // a board that follows what you type: SAN, move numbers, ! ? $7, and the { [%cal ...] [%csl ...] [%sqr ...] } marks;
 // "@fen <fen> [moves]" starts from any position (paste a whole FEN)

@@ -33,7 +33,8 @@ function isKnightMove(a, b) {
 // pull the [%cal ...] / [%csl ...] codes out of a comment; what is left is its text, all on one flow (line breaks are just spaces), line by line
 function marksIn(comment, lineNo) {
   const arrows = [], rings = [], sqr = { checks: [] };
-  const text = comment.replace(/\[%(cal|csl|sqr)\s+([^\]]*)\]/g, (_, kind, list) => {
+  let open = false;   // [%open]: in the tree the comment is replaced by a tiny board that opens the board and the comment larger
+  const text = comment.replace(/\[%open\]/g, () => { open = true; return ""; }).replace(/\[%(cal|csl|sqr)\s+([^\]]*)\]/g, (_, kind, list) => {
     for (const item of list.split(/[\s,]+/).filter(Boolean)) {
       const ok = kind === "cal" ? /^[GRYB][a-h][1-8][a-h][1-8][Ll]?$/ : kind === "csl" ? /^[GRYB][a-h][1-8]$/ : /^[SER][a-h][1-8]$/;
       if (!ok.test(item)) throw fail(`line ${lineNo}: "${item}" is not a valid ${kind} mark`, item);
@@ -46,7 +47,7 @@ function marksIn(comment, lineNo) {
     }
     return "";
   }).replace(/\s+/g, " ").trim();
-  return { note: text, arrows, rings, sqr };
+  return { note: text, arrows, rings, sqr, open };
 }
 
 // the file as logical lines [first line number, text]: a { comment } may run over several lines,
@@ -134,20 +135,21 @@ export function parse(text) {
       comment = "";                                       // only a comment after the last move counts
     }
     if (!moves.length && !fromFen) return;
-    const { note, arrows, rings, sqr } = marksIn(comment, lineNo);
+    const { note, arrows, rings, sqr, open } = marksIn(comment, lineNo);
     const from = sqr.from ?? last?.from, to = sqr.to ?? last?.to;
     if (last?.san.endsWith("+")) sqr.checks.push(kingSquare(game));   // check: the king in check gets a red square
     const mated = last?.san.endsWith("#") ? kingSquare(game) : undefined;   // checkmate: that king is laid upside down
     if (isPreview) { root.preview = { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, arrows, rings }; return; }
     if (isAside) {
       if (!lastNode) throw new Error(`line ${lineNo}: a "~" line needs a board above it`);
-      lastNode.asides.push({ moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, arrows, rings, side: asideSide });
+      lastNode.asides.push({ moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, open, arrows, rings, side: asideSide });
       return;
     }
     const key = moves.join(" ");
     if (byKey.has(key)) {   // repeated line: keep the first board, take any comment or marks from this one
       const same = byKey.get(key);
       if (note) same.comment = note;
+      if (open) same.open = true;
       if (glyph) same.glyph = glyph;
       if (mated) same.mated = mated;
       same.checks.push(...sqr.checks);
@@ -158,7 +160,7 @@ export function parse(text) {
       lastNode = same;
       return;
     }
-    const node = { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, arrows, rings, asides: [], children: [], more };
+    const node = { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, open, arrows, rings, asides: [], children: [], more };
     byKey.set(key, node);
     nodes.push(node);
     lastNode = node;

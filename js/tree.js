@@ -1,4 +1,4 @@
-import { parse, board, showError } from "./board.js?v=61";
+import { parse, board, showError } from "./board.js?v=62";
 
 // last move with its number, e.g. "2.Bf4" or "1...d5"
 function label(moves, glyph = "") {
@@ -21,17 +21,20 @@ function makeFigure(node, flipped) {
   return fig;
 }
 
-// The comment of a side board or of a branch can be small or cut off on a narrow screen: this button, next to the
-// board's caption, opens the board with its comment in a larger window (click outside it, the cross or Esc to close).
-function expandButton(node, flipped) {
+// A line marked [%open] shows, in the place of its comment, a tiny board: click it to see the board and the comment
+// larger, in a window (click outside it, the cross or Esc to close). For comments that would not fit or run off the screen.
+function openNote(node, side, flipped) {
+  const p = document.createElement("p");
+  p.className = `note ${side} open`;
   const b = document.createElement("button");
   b.type = "button";
   b.className = "expand";
-  b.setAttribute("aria-label", "open larger");
+  b.setAttribute("aria-label", "open the board and its comment larger");
   b.title = "open larger";
-  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9v9H3zM12 12h9v9h-9z" fill="currentColor" fill-opacity=".35" stroke="none"/><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 12h18M12 3v18"/></svg>';
   b.addEventListener("click", e => { e.stopPropagation(); openLarger(node, flipped); });
-  return b;
+  p.appendChild(b);
+  return p;
 }
 
 function openLarger(node, flipped) {
@@ -86,8 +89,7 @@ function block(node, side, flipped, branching) {
   const main = document.createElement("div");
   main.className = "main";
   const fig = makeFigure(node, flipped);
-  if (node.comment) fig.appendChild(note(node.comment, side));
-  if (node.comment && branching) fig.querySelector("figcaption").appendChild(expandButton(node, flipped));   // on a branch the comment can run off the screen
+  if (node.comment) fig.appendChild(node.open ? openNote(node, side, flipped) : note(node.comment, side));
   main.appendChild(fig);
   for (const where of ["left", "right"]) {
     const list = node.asides.filter(a => a.side === where);
@@ -97,10 +99,7 @@ function block(node, side, flipped, branching) {
     for (const a of list) {
       const f = makeFigure(a, flipped);
       f.classList.add("aside");
-      if (a.comment) {
-        f.appendChild(note(a.comment, "below"));                           // under its own board
-        f.querySelector("figcaption").appendChild(expandButton(a, flipped));
-      }
+      if (a.comment) f.appendChild(a.open ? openNote(a, "below", flipped) : note(a.comment, "below"));   // under its own board
       col.appendChild(f);
     }
     main.appendChild(col);

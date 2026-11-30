@@ -226,7 +226,7 @@ body.clickmode .board { cursor: pointer; }
 body.study .mated { transform: none; }
 
 /* the "open larger" button in a side board's comment, and the window it opens */
-.expand { display: inline-flex; vertical-align: middle; width: 1.5rem; height: 1.5rem; padding: .25rem; margin: -.5rem 0 -.5rem .15rem; border: 0; background: none;
+.expand { display: inline-flex; vertical-align: middle; width: 2rem; height: 2rem; padding: .3rem; margin: 0; border: 0; background: none;
   color: var(--toggle-color); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .3s ease; }
 .expand:hover { color: var(--hover-color); }
 .expand svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

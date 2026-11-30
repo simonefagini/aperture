@@ -1,4 +1,4 @@
-import { parse, board, showError } from "./board.js?v=61";
+import { parse, board, showError } from "./board.js?v=62";
 
 // the openings on the home page; every other cell is an empty placeholder
 const OPENINGS = [
