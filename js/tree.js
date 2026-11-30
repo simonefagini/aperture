@@ -1,4 +1,5 @@
 import { parse, board, showError } from "./board.js?v=62";
+import { saveCard, SAVE_ICON } from "./export.js?v=1";
 
 // last move with its number, e.g. "2.Bf4" or "1...d5"
 function label(moves, glyph = "") {
@@ -47,7 +48,14 @@ function openLarger(node, flipped) {
   close.setAttribute("aria-label", "close");
   close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   close.addEventListener("click", () => dlg.close());
-  dlg.append(close, box);
+  const save = document.createElement("button");   // save the board as a card (PNG) to share
+  save.type = "button";
+  save.className = "expand close save";
+  save.setAttribute("aria-label", "save as an image");
+  save.title = "save as an image";
+  save.innerHTML = SAVE_ICON;
+  save.addEventListener("click", () => saveCard(node, flipped, label(node.moves, node.glyph)));
+  dlg.append(close, save, box);
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });   // a click on the backdrop
   dlg.addEventListener("close", () => dlg.remove());
   document.body.appendChild(dlg);
