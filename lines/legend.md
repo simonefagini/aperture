@@ -153,8 +153,8 @@ board's caption there is a little arrow button instead (`2.Bf4 ⤢`): click it a
 board opens larger, in a window, with the whole comment under it (click outside, the
 cross or Esc to close).
 
-On a `~` side board the board itself becomes tiny and moves under the board it hangs
-on, with its caption and the button next to it, so it can never end up off the screen.
+On a `~` side board the board itself becomes tiny, still beside the board it hangs on
+(left for `~`, right for `~~`), with its caption and the button under it.
 You decide, line by line: without the code the comment stays as it is.
 
 What the colours mean here:

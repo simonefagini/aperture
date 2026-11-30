@@ -23,7 +23,7 @@ function makeFigure(node, flipped) {
 
 // A line marked [%open] has no comment text in the tree: next to its caption there is a little button, and a click opens
 // the board with its comment larger, in a window (click outside it, the cross or Esc to close). A side board ("~") marked
-// [%open] is drawn tiny, under the board it hangs on, so it can never end up off the screen.
+// [%open] is drawn tiny, beside the board it hangs on, with its caption and the button next to it.
 function expandButton(node, flipped) {
   const b = document.createElement("button");
   b.type = "button";
@@ -90,32 +90,22 @@ function block(node, side, flipped, branching) {
   if (node.comment && !node.open) fig.appendChild(note(node.comment, side));
   if (node.comment && node.open) fig.querySelector("figcaption").appendChild(expandButton(node, flipped));   // [%open]: the comment opens in a window
   main.appendChild(fig);
-  const tiny = a => a.open && a.comment;   // [%open] on a side board: a tiny board with a button, under the main board
   for (const where of ["left", "right"]) {
-    const list = node.asides.filter(a => a.side === where && !tiny(a));
+    const list = node.asides.filter(a => a.side === where);
     if (!list.length) continue;
     const col = document.createElement("div");
     col.className = `asides ${where}`;
     for (const a of list) {
       const f = makeFigure(a, flipped);
       f.classList.add("aside");
-      if (a.comment) f.appendChild(note(a.comment, "below"));   // under its own board
+      if (a.comment && a.open) {                                // [%open]: a tiny board with the button, no comment text
+        f.classList.add("tiny");
+        f.querySelector("figcaption").appendChild(expandButton(a, flipped));
+        f.querySelector("svg").addEventListener("click", () => openLarger(a, flipped));   // the board itself opens it too
+      } else if (a.comment) f.appendChild(note(a.comment, "below"));   // under its own board
       col.appendChild(f);
     }
     main.appendChild(col);
-  }
-  const tinies = node.asides.filter(tiny);
-  if (tinies.length) {
-    const rowEl = document.createElement("div");
-    rowEl.className = "tinies";
-    for (const a of tinies) {
-      const f = makeFigure(a, flipped);
-      f.classList.add("tiny");
-      f.querySelector("figcaption").appendChild(expandButton(a, flipped));
-      f.querySelector("svg").addEventListener("click", () => openLarger(a, flipped));   // the board itself opens it too
-      rowEl.appendChild(f);
-    }
-    main.appendChild(rowEl);
   }
   div.appendChild(main);
   if (node.children.length) div.appendChild(row(node.children, flipped, side));

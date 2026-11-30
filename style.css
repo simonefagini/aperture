@@ -236,8 +236,9 @@ dialog.larger::backdrop { background: rgba(0, 0, 0, .45); }
 dialog.larger .close { position: absolute; top: .5rem; right: .5rem; margin: 0; }
 dialog.larger .note { max-width: var(--b); margin: .75rem auto 0; font-size: .95rem; text-align: left; }
 
-/* a side board marked [%open]: tiny, under its main board, with its caption and the button */
-.tinies { display: flex; justify-content: center; gap: 1rem; margin-top: .75rem; }
-.tiny { width: max(4.5rem, calc(var(--b) * .3)); }
-.tiny svg { cursor: pointer; }
-.tiny figcaption { font-size: .7rem; text-align: center; white-space: nowrap; }
+/* a side board marked [%open]: tiny, close to its main board, with its caption (normal size) and the button under it */
+.aside.tiny { --tw: max(4.5rem, calc(var(--b) * .3)); width: var(--tw); display: flex; flex-direction: column; align-items: center; }
+.asides.left .aside.tiny { align-self: flex-end; }
+.asides.right .aside.tiny { align-self: flex-start; }
+.aside.tiny svg { cursor: pointer; }
+.aside.tiny figcaption { font-size: 1rem; white-space: nowrap; margin-top: .2rem; }
