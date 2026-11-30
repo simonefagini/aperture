@@ -154,9 +154,24 @@ The colour of an arrow follows the piece on its starting square: green if the pi
 belongs to me, red if it belongs to the opponent. Blue is only for a defence, whoever
 makes it.
 
-Who "me" is depends on the file: the header says it. A file marked **(Black)**, like
-*Traps & Defences (Black)*, is studied from Black's side, so Black is green and White
-is red. The London files are studied from White's side, so White is green and Black is red.
+Who "me" is is set by the file's `@side` (section 4b): `@side black` makes Black green
+and White red, `@side white` the other way round.
+
+## 4b. Board orientation: `@side`
+
+```text
+@side black
+```
+
+On a line of its own near the top of the file, after the `#` header lines and before
+`@preview`. It says which side the file is studied from:
+
+- Every board of the file, the `@preview` board and the home page card included, is drawn
+  from that side. With `@side black`, rank 1 is at the top and the files run h to a; arrows,
+  highlights and the coordinate labels flip with the board.
+- It is also "me" for the arrow colours (section 4).
+- Without it the file is `@side white`.
+- One `@side` per file; there is no per-line override.
 
 ## 5. Home page preview
 

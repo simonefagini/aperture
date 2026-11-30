@@ -65,13 +65,19 @@ function logicalLines(text) {
 
 // ---- parse: every line is one board; its parent is the nearest listed shorter line ----
 export function parse(text) {
-  const root = { moves: [], fen: new Chess().fen(), comment: "", arrows: [], rings: [], asides: [], children: [] };
+  const root = { moves: [], fen: new Chess().fen(), side: "white", comment: "", arrows: [], rings: [], asides: [], children: [] };
   const byKey = new Map([["", root]]);
   const nodes = [];
   let lastNode = null;   // the board a "~" line hangs on: the last ordinary line
   const handle = ([lineNo, raw]) => {
     let line = raw.trim();
     if (!line || line.startsWith("#")) return;
+    if (/^@side(\s|$)/.test(line)) {                  // "@side white|black": the side the file is studied from; its boards are drawn from there
+      const side = line.slice(5).trim().toLowerCase();
+      if (side !== "white" && side !== "black") throw new Error(`line ${lineNo}: "@side" must be "white" or "black"`);
+      root.side = side;
+      return;
+    }
     if (line === "@empty") {                         // "@empty" on its own line: an empty board after the line above it
       if (!lastNode) throw new Error(`line ${lineNo}: "@empty" needs a line above it`);
       lastNode.more = true;

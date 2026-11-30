@@ -1,4 +1,4 @@
-import { parse, board, showError } from "./board.js?v=60";
+import { parse, board, showError } from "./board.js?v=61";
 
 // last move with its number, e.g. "2.Bf4" or "1...d5"
 function label(moves, glyph = "") {
@@ -215,9 +215,8 @@ function enableKeys() {
 }
 
 async function main() {
-  const { file, orientation } = document.body.dataset;
-  const root = parse(await (await fetch(file)).text());
-  document.getElementById("tree").appendChild(row(root.children, orientation === "black"));
+  const root = parse(await (await fetch(document.body.dataset.file)).text());
+  document.getElementById("tree").appendChild(row(root.children, root.side === "black"));   // "@side black" draws every board from Black's side
   fitNotes();
   const first = document.querySelector("#tree figure");   // start with the first board in the middle of the screen
   const t = document.getElementById("tree");

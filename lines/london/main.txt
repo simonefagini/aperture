@@ -1,6 +1,7 @@
 # London System (White). Every line is one board: all the moves from the start, SAN.
 # A line's parent is the longest shorter line it starts with. For a branch, repeat
 # the same moves and play something else. Optional {comment} after the last move.
+@side white
 # the board shown on the home page
 @preview 1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. c3 c5 5. Nd2 Nc6 6. Ngf3 Bd6 7. Bg3 O-O 8. Bd3 {[%cal Gd3h7,Gh1h7,Gd1c2,Gf3e5]}
 
