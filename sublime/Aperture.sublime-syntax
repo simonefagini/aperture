@@ -22,7 +22,7 @@ contexts:
       captures:
         1: keyword.control.aperture
         2: string.unquoted.fen.aperture
-    - match: '@(?:preview|empty)\b'
+    - match: '@(?:preview|empty|side)\b'
       scope: keyword.control.aperture
     # { a comment, that can run over several lines }
     - match: '\{'

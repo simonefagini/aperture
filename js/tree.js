@@ -109,13 +109,28 @@ function alignParents(tree) {
 function fitNotes() {
   const tree = document.getElementById("tree");
   alignParents(tree);
-  // boards on the left of the first column would hang out of the page where nothing can scroll to them (phones):
-  // give the tree that much room on its left
+  // The first board must sit in the middle of the page, whatever the tree looks like around it. First pad the shorter
+  // side of the tree, so it is as wide on the left of the first board as on its right (it is then centred by its margins,
+  // or scrolled to the middle when it is wider than the screen). Side boards and comments that stick out of the tree
+  // would be cut off, or can't be scrolled to on the left: make room for them on both sides, to stay balanced.
   const kids = tree.firstElementChild;
   kids.style.paddingLeft = kids.style.paddingRight = "";
-  const farLeft = Math.min(...[...tree.querySelectorAll(".asides.left")].map(a => a.getBoundingClientRect().left), Infinity);
-  const gap = tree.getBoundingClientRect().left + 8 - (farLeft + tree.scrollLeft);
-  if (gap > 0) kids.style.paddingLeft = kids.style.paddingRight = `${gap}px`;   // both sides, so the boards stay centred
+  const trunk = tree.querySelector(".block > .main");
+  const mid = r => r.left + r.width / 2;
+  const toLeft = mid(trunk.getBoundingClientRect()) - kids.getBoundingClientRect().left;
+  const toRight = kids.getBoundingClientRect().right - mid(trunk.getBoundingClientRect());
+  if (toRight > toLeft) kids.style.paddingLeft = `${toRight - toLeft}px`;
+  else if (toLeft > toRight) kids.style.paddingRight = `${toLeft - toRight}px`;
+  const box = kids.getBoundingClientRect();
+  let out = 0;
+  for (const e of tree.querySelectorAll(".asides, .note")) {
+    const r = e.getBoundingClientRect();
+    if (r.width) out = Math.max(out, box.left - r.left, r.right - box.right);
+  }
+  if (out > 0) {
+    kids.style.paddingLeft = `${parseFloat(kids.style.paddingLeft || 0) + out + 8}px`;
+    kids.style.paddingRight = `${parseFloat(kids.style.paddingRight || 0) + out + 8}px`;
+  }
   const notes = [...tree.querySelectorAll(".aside .note")];
   notes.forEach(n => n.style.width = "");
   const edge = tree.getBoundingClientRect(), min = 7 * parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -218,11 +233,13 @@ async function main() {
   const root = parse(await (await fetch(document.body.dataset.file)).text());
   document.getElementById("tree").appendChild(row(root.children, root.side === "black"));   // "@side black" draws every board from Black's side
   fitNotes();
-  const first = document.querySelector("#tree figure");   // start with the first board in the middle of the screen
-  const t = document.getElementById("tree");
-  if (first && t.scrollWidth > t.clientWidth) { const r = first.getBoundingClientRect(), b = t.getBoundingClientRect(); t.scrollLeft += r.left + r.width / 2 - (b.left + b.width / 2); }
+  const centreFirst = () => {   // start with the first board in the middle of the screen
+    const first = document.querySelector("#tree figure"), t = document.getElementById("tree");
+    if (first && t.scrollWidth > t.clientWidth) { const r = first.getBoundingClientRect(), b = t.getBoundingClientRect(); t.scrollLeft += r.left + r.width / 2 - (b.left + b.width / 2); }
+  };
+  centreFirst();
   addEventListener("resize", fitNotes);
-  document.fonts?.ready.then(fitNotes);
+  document.fonts?.ready.then(() => { fitNotes(); centreFirst(); });   // the font changes the comments' size, so measure again
   enableKeys();
 }
 
