@@ -104,8 +104,8 @@ function alignParents(tree) {
   }
 }
 
-// Lay the tree out so that nothing is cut off: the first board in the middle, and room to scroll to every side board and
-// comment, on both sides. (Comments are never squeezed to fit the screen: you scroll or drag the tree to read them.)
+// Side-board comments stand beside their board; where a branch puts that near the edge of the screen they would be
+// clipped. Measure them and make just those paragraphs narrower (never below ~7rem).
 function fitNotes() {
   const tree = document.getElementById("tree");
   alignParents(tree);
@@ -131,29 +131,15 @@ function fitNotes() {
     kids.style.paddingLeft = `${parseFloat(kids.style.paddingLeft || 0) + out + 8}px`;
     kids.style.paddingRight = `${parseFloat(kids.style.paddingRight || 0) + out + 8}px`;
   }
-}
-
-// Drag the tree with the mouse to pan it, sideways and up/down (touch screens scroll it natively). A drag that starts
-// on a link or on a comment is left alone, so links and text selection keep working.
-function enablePan(tree) {
-  let from = null, moved = false;
-  tree.addEventListener("pointerdown", e => {
-    if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest("a, .note")) return;
-    from = { x: e.clientX, y: e.clientY, left: tree.scrollLeft, top: scrollY };
-    moved = false;
-  });
-  tree.addEventListener("pointermove", e => {
-    if (!from) return;
-    const dx = e.clientX - from.x, dy = e.clientY - from.y;
-    if (!moved && Math.hypot(dx, dy) < 4) return;   // a click, not a drag
-    if (!moved) { moved = true; tree.classList.add("panning"); try { tree.setPointerCapture(e.pointerId); } catch {} }
-    tree.scrollLeft = from.left - dx;
-    scrollTo({ top: from.top - dy, behavior: "instant" });
-  });
-  const end = () => { from = null; tree.classList.remove("panning"); };
-  tree.addEventListener("pointerup", end);
-  tree.addEventListener("pointercancel", end);
-  tree.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);   // a drag is not a click on a board
+  const notes = [...tree.querySelectorAll(".aside .note")];
+  notes.forEach(n => n.style.width = "");
+  const edge = tree.getBoundingClientRect(), min = 7 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+  for (const n of notes) {
+    if (getComputedStyle(n).position !== "absolute") continue;   // under its board: nothing to clip
+    const r = n.getBoundingClientRect();
+    const over = Math.max(edge.left + 8 - r.left, r.right - (edge.right - 8), 0);
+    if (over) n.style.width = `${Math.max(min, r.width - over)}px`;
+  }
 }
 
 // Keys on the opening page: Down / Right go to the next board, Up / Left to the previous one, in the
@@ -254,7 +240,6 @@ async function main() {
   centreFirst();
   addEventListener("resize", fitNotes);
   document.fonts?.ready.then(() => { fitNotes(); centreFirst(); });   // the font changes the comments' size, so measure again
-  enablePan(document.getElementById("tree"));
   enableKeys();
 }
 
