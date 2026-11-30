@@ -56,7 +56,10 @@ figure:hover .layer, body.marks .layer { opacity: 1; }
 .coord { font: 450 .36px Onest, system-ui, sans-serif; fill: var(--muted); text-anchor: middle; }
 
 #tree { container-type: inline-size; display: flex; overflow-x: auto; padding-bottom: max(0px, calc(100vh - 34rem)); }   /* room so the last board can scroll up to the first one's place */
-#tree > .kids { margin: 0 auto; }   /* centered, and scrollable when wider than the screen */
+#tree > .kids { margin: 0 auto; }
+#tree { cursor: grab; }   /* drag to pan (see enablePan) */
+#tree .note, #tree a { cursor: auto; }
+#tree.panning, #tree.panning * { cursor: grabbing; user-select: none; }   /* centered, and scrollable when wider than the screen */
 .kids { display: flex; align-items: flex-start; gap: 1rem; }
 .block { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; }
 
