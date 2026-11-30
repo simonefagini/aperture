@@ -21,8 +21,8 @@ function makeFigure(node, flipped) {
   return fig;
 }
 
-// The comment of a side board can be small or cut off on a narrow screen: this button opens the board with its comment
-// in a larger window (click outside it, the cross or Esc to close).
+// The comment of a side board or of a branch can be small or cut off on a narrow screen: this button, next to the
+// board's caption, opens the board with its comment in a larger window (click outside it, the cross or Esc to close).
 function expandButton(node, flipped) {
   const b = document.createElement("button");
   b.type = "button";
@@ -87,6 +87,7 @@ function block(node, side, flipped, branching) {
   main.className = "main";
   const fig = makeFigure(node, flipped);
   if (node.comment) fig.appendChild(note(node.comment, side));
+  if (node.comment && branching) fig.querySelector("figcaption").appendChild(expandButton(node, flipped));   // on a branch the comment can run off the screen
   main.appendChild(fig);
   for (const where of ["left", "right"]) {
     const list = node.asides.filter(a => a.side === where);
@@ -96,10 +97,9 @@ function block(node, side, flipped, branching) {
     for (const a of list) {
       const f = makeFigure(a, flipped);
       f.classList.add("aside");
-      if (a.comment) {                                                     // under its own board
-        const n = note(a.comment, "below");
-        n.appendChild(expandButton(a, flipped));                           // a little button: read it bigger
-        f.appendChild(n);
+      if (a.comment) {
+        f.appendChild(note(a.comment, "below"));                           // under its own board
+        f.querySelector("figcaption").appendChild(expandButton(a, flipped));
       }
       col.appendChild(f);
     }
