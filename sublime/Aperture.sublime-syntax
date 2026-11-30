@@ -48,6 +48,12 @@ contexts:
         1: punctuation.section.mark.begin.aperture
         2: keyword.other.mark.aperture
       push: mark
+    # [%open]: the comment opens in a window
+    - match: '(\[)(%open)(\])'
+      captures:
+        1: punctuation.section.mark.begin.aperture
+        2: keyword.other.mark.aperture
+        3: punctuation.section.mark.end.aperture
     # [text](url)
     - match: '(\[)([^\]%][^\]]*)(\])(\()([^)\s]+)(\))'
       captures:
