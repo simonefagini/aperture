@@ -86,10 +86,29 @@ function row(nodes, flipped, parentSide) {
   return div;
 }
 
+// A board sits centred over its whole subtree, but when the tree splits the replies can differ a lot in width (one a
+// single board, the other a long branch), so the parent ends up off-centre between them. Put each board over the
+// middle of its first and last reply (over its only reply, if it has one). Deepest blocks first, so a reply is already
+// in place when its parent is measured.
+function alignParents(tree) {
+  const mains = [...tree.querySelectorAll(".block > .main")];
+  mains.forEach(m => m.style.transform = "");
+  const mid = r => r.left + r.width / 2;
+  for (const main of mains.reverse()) {
+    const kids = main.parentElement.querySelector(":scope > .kids");
+    if (!kids || !kids.children.length) continue;
+    const first = kids.firstElementChild.querySelector(":scope > .main").getBoundingClientRect();
+    const last = kids.lastElementChild.querySelector(":scope > .main").getBoundingClientRect();
+    const dx = (mid(first) + mid(last)) / 2 - mid(main.getBoundingClientRect());
+    if (Math.abs(dx) > .5) main.style.transform = `translateX(${dx}px)`;
+  }
+}
+
 // Side-board comments stand beside their board; where a branch puts that near the edge of the screen they would be
 // clipped. Measure them and make just those paragraphs narrower (never below ~7rem).
 function fitNotes() {
   const tree = document.getElementById("tree");
+  alignParents(tree);
   // boards on the left of the first column would hang out of the page where nothing can scroll to them (phones):
   // give the tree that much room on its left
   const kids = tree.firstElementChild;
