@@ -1,5 +1,5 @@
 import { parse, board, showError } from "./board.js?v=62";
-import { saveCard, SAVE_ICON } from "./export.js?v=1";
+import { saveCard, SAVE_ICON } from "./export.js?v=2";
 
 // last move with its number, e.g. "2.Bf4" or "1...d5"
 function label(moves, glyph = "") {
@@ -52,9 +52,9 @@ function openLarger(node, flipped) {
   save.type = "button";
   save.className = "expand close save";
   save.setAttribute("aria-label", "save as an image");
-  save.title = "save as an image";
+  save.title = "save as an image (ctrl-click: copy it)";
   save.innerHTML = SAVE_ICON;
-  save.addEventListener("click", () => saveCard(node, flipped, label(node.moves, node.glyph)));
+  save.addEventListener("click", e => saveCard(node, flipped, label(node.moves, node.glyph), e));
   dlg.append(close, save, box);
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });   // a click on the backdrop
   dlg.addEventListener("close", () => dlg.remove());

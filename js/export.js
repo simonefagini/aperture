@@ -51,7 +51,17 @@ export async function cardBlob(node, flipped, title = "") {
   return new Promise(resolve => cv.toBlob(resolve, "image/png"));
 }
 
-export async function saveCard(node, flipped, title = "") {
+// Click: download the PNG. Ctrl- or cmd-click: copy it to the clipboard instead (the button flashes when it is done).
+export async function saveCard(node, flipped, title = "", event = null) {
+  const button = event?.currentTarget;
+  if (event && (event.ctrlKey || event.metaKey) && navigator.clipboard?.write && window.ClipboardItem) {
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": cardBlob(node, flipped, title) })]);   // a promise: Safari wants the click to start the copy
+      button?.classList.add("done");
+      setTimeout(() => button?.classList.remove("done"), 1200);
+      return;
+    } catch { /* no permission, or no image support: download it instead */ }
+  }
   const blob = await cardBlob(node, flipped, title);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);

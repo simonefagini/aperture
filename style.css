@@ -243,3 +243,4 @@ dialog.larger .note { max-width: var(--b); margin: .75rem auto 0; font-size: .95
 .aside.tiny svg { cursor: pointer; }
 .aside.tiny figcaption { font-size: 1rem; white-space: nowrap; margin-top: .2rem; }
 dialog.larger .save { right: 2.75rem; }   /* next to the cross: save the board as an image */
+.expand.done, .tester .tools button.done, .ocr .tools button.done { color: #6fa83a; }   /* the card is on the clipboard */

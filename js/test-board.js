@@ -1,5 +1,5 @@
 import { parse, board, showError } from "./board.js?v=62";
-import { saveCard } from "./export.js?v=1";
+import { saveCard } from "./export.js?v=2";
 
 // a board that follows what you type: SAN, move numbers, ! ? $7, and the { [%cal ...] [%csl ...] [%sqr ...] } marks;
 // "@fen <fen> [moves]" starts from any position (paste a whole FEN)
@@ -56,7 +56,7 @@ function showProblem() {
 }
 
 input.addEventListener("input", update);
-document.getElementById("save").addEventListener("click", () => saveCard(node, flipped, label(node, input.value.trim().startsWith("@fen")).trim()));
+document.getElementById("save").addEventListener("click", e => saveCard(node, flipped, label(node, input.value.trim().startsWith("@fen")).trim(), e));
 document.getElementById("open").addEventListener("click", () =>   // the same as cmd-click on the tree page: this position on the chess.com analysis board
   window.open(`https://www.chess.com/analysis?fen=${encodeURI(node.fen)}&flip=${flipped}`, "_blank", "noopener"));
 input.addEventListener("keydown", e => {

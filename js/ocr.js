@@ -1,6 +1,6 @@
 // ocr.html: a screenshot in, a FEN out. Everything happens in the browser.
 import { board } from "./board.js?v=62";
-import { saveCard } from "./export.js?v=1";
+import { saveCard } from "./export.js?v=2";
 import { locateBoard } from "./board-finder.js";
 import { sliceBoard, classify, loadModel, guessFlipped, fenPlacement } from "./fen-ocr.js";
 
@@ -153,7 +153,7 @@ $("copy").addEventListener("click", async () => {   // the whole fen; a part of 
   $("copy").classList.add("done");
   setTimeout(() => $("copy").classList.remove("done"), 1200);
 });
-$("save").addEventListener("click", () => saveCard({ fen: fenNow(), arrows: [], rings: [] }, flipped));
+$("save").addEventListener("click", e => saveCard({ fen: fenNow(), arrows: [], rings: [] }, flipped, "", e));
 $("open").addEventListener("click", () =>
   window.open(`https://www.chess.com/analysis?fen=${encodeURI(fenBox.value)}&flip=${flipped}`, "_blank", "noopener"));
 
