@@ -13,6 +13,19 @@
 
 ~ 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. Ne2 {**Ne2** is the most solid move for White. Basically equal position here. Black has different moves: **Na5** attacking the bishop in **c4**, **d6** defending **e5** and opening the diagonal for the white-square bishop and **Bg7** preparing for castling. [%cal Gc6a5L, Gd7d6, Gf8g7]}
 
-1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. 
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5.g4??
+@empty
+
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5.Qb3?? {[%cal Rc4f7]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5.Qb3?? Nd4 {[%cal Rc4f7, Rd4b3L, Rd4c2L]}
+
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5.Qb3?? Nd4 6. Bxf7+  {[%cal Rd4b3L, Bb3f7]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5.Qb3?? Nd4 6. Bxf7+ Ke7 {[%cal Rd4b3L, Bb3f7]}
+@empty
+
+
+
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5.Qb3 Nd4 6. Qc3 {[%cal Rd4c2L, Bc3c2]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5.Qb3 Nd4 6. Qc3 d5 {[%cal Rd5e4, Rd5c4]}
 
 @empty
