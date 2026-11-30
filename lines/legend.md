@@ -145,10 +145,18 @@ What the colours mean here:
 
 | Colour | Meaning |
 |---|---|
-| G | my own good moves |
-| R | attacks |
-| B | defence |
+| G | the side the file is studied from ("me"): its moves, ideas and threats |
+| R | the opponent: its moves, ideas and threats |
+| B | defence or protection of a piece or a square, for either side |
 | Y | alternative moves, or moves to keep an eye on |
+
+The colour of an arrow follows the piece on its starting square: green if the piece
+belongs to me, red if it belongs to the opponent. Blue is only for a defence, whoever
+makes it.
+
+Who "me" is depends on the file: the header says it. A file marked **(Black)**, like
+*Traps & Defences (Black)*, is studied from Black's side, so Black is green and White
+is red. The London files are studied from White's side, so White is green and Black is red.
 
 ## 5. Home page preview
 
