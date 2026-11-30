@@ -189,17 +189,29 @@ On a line of its own near the top of the file, after the `#` header lines and be
 - Without it the file is `@side white`.
 - One `@side` per file; there is no per-line override.
 
-## 5. Home page preview
+## 5. Previews
 
-The board on the home page is set by one extra line in the opening's file:
+Two places show a small board for a line, and each has its own source:
+
+**The home page** is set in one file, `lines/home.txt`, one card per line:
 
 ```text
-@preview d4 d5 Bf4 Nf6 e3 e6 c3 c5 Nd2 Nc6 Ngf3 Bd6 Bg3 O-O Bd3 {[%cal Rd3h7,Gf3e5]}
+London System | pages/london.html | white | 1. d4 d5 2. Bf4 Nf6 {[%cal Gf4b8]}
+```
+
+`name | page | side | preview`. The side is `white` or `black` (the board is drawn
+from there). The preview takes the same moves and marks as a normal line.
+
+**The opening's own page** (the list of variations) shows, for each variation, the
+`@preview` of its line file:
+
+```text
+@preview 1. d4 d5 2. Bf4 {[%cal Gc1f4]}
 ```
 
 It takes the same moves and marks as a normal line, but it does not make a
-board on the opening's own page. The marks show while hovering the card. Without it the home page follows the first line of
-each position (up to 8 moves).
+board in the tree, and it is drawn from the file's `@side`. The marks show while
+hovering. A line file must have one.
 
 ## 6. Examples
 
