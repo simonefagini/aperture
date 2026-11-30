@@ -226,7 +226,7 @@ body.clickmode .board { cursor: pointer; }
 body.study .mated { transform: none; }
 
 /* the "open larger" button in a side board's comment, and the window it opens */
-.expand { display: inline-flex; vertical-align: middle; width: 2rem; height: 2rem; padding: .3rem; margin: 0; border: 0; background: none;
+.expand { display: inline-flex; vertical-align: middle; width: 1.5rem; height: 1.5rem; padding: .25rem; margin: -.5rem 0 -.5rem .15rem; border: 0; background: none;
   color: var(--toggle-color); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .3s ease; }
 .expand:hover { color: var(--hover-color); }
 .expand svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -235,3 +235,9 @@ dialog.larger { --b: min(26rem, calc(100vw - 4rem)); position: fixed; max-width:
 dialog.larger::backdrop { background: rgba(0, 0, 0, .45); }
 dialog.larger .close { position: absolute; top: .5rem; right: .5rem; margin: 0; }
 dialog.larger .note { max-width: var(--b); margin: .75rem auto 0; font-size: .95rem; text-align: left; }
+
+/* a side board marked [%open]: tiny, under its main board, with its caption and the button */
+.tinies { display: flex; justify-content: center; gap: 1rem; margin-top: .75rem; }
+.tiny { width: max(4.5rem, calc(var(--b) * .3)); }
+.tiny svg { cursor: pointer; }
+.tiny figcaption { font-size: .7rem; text-align: center; white-space: nowrap; }

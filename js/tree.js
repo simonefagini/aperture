@@ -21,20 +21,18 @@ function makeFigure(node, flipped) {
   return fig;
 }
 
-// A line marked [%open] shows, in the place of its comment, a tiny board: click it to see the board and the comment
-// larger, in a window (click outside it, the cross or Esc to close). For comments that would not fit or run off the screen.
-function openNote(node, side, flipped) {
-  const p = document.createElement("p");
-  p.className = `note ${side} open`;
+// A line marked [%open] has no comment text in the tree: next to its caption there is a little button, and a click opens
+// the board with its comment larger, in a window (click outside it, the cross or Esc to close). A side board ("~") marked
+// [%open] is drawn tiny, under the board it hangs on, so it can never end up off the screen.
+function expandButton(node, flipped) {
   const b = document.createElement("button");
   b.type = "button";
   b.className = "expand";
-  b.setAttribute("aria-label", "open the board and its comment larger");
+  b.setAttribute("aria-label", "open larger");
   b.title = "open larger";
-  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9v9H3zM12 12h9v9h-9z" fill="currentColor" fill-opacity=".35" stroke="none"/><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 12h18M12 3v18"/></svg>';
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
   b.addEventListener("click", e => { e.stopPropagation(); openLarger(node, flipped); });
-  p.appendChild(b);
-  return p;
+  return b;
 }
 
 function openLarger(node, flipped) {
@@ -89,20 +87,35 @@ function block(node, side, flipped, branching) {
   const main = document.createElement("div");
   main.className = "main";
   const fig = makeFigure(node, flipped);
-  if (node.comment) fig.appendChild(node.open ? openNote(node, side, flipped) : note(node.comment, side));
+  if (node.comment && !node.open) fig.appendChild(note(node.comment, side));
+  if (node.comment && node.open) fig.querySelector("figcaption").appendChild(expandButton(node, flipped));   // [%open]: the comment opens in a window
   main.appendChild(fig);
+  const tiny = a => a.open && a.comment;   // [%open] on a side board: a tiny board with a button, under the main board
   for (const where of ["left", "right"]) {
-    const list = node.asides.filter(a => a.side === where);
+    const list = node.asides.filter(a => a.side === where && !tiny(a));
     if (!list.length) continue;
     const col = document.createElement("div");
     col.className = `asides ${where}`;
     for (const a of list) {
       const f = makeFigure(a, flipped);
       f.classList.add("aside");
-      if (a.comment) f.appendChild(a.open ? openNote(a, "below", flipped) : note(a.comment, "below"));   // under its own board
+      if (a.comment) f.appendChild(note(a.comment, "below"));   // under its own board
       col.appendChild(f);
     }
     main.appendChild(col);
+  }
+  const tinies = node.asides.filter(tiny);
+  if (tinies.length) {
+    const rowEl = document.createElement("div");
+    rowEl.className = "tinies";
+    for (const a of tinies) {
+      const f = makeFigure(a, flipped);
+      f.classList.add("tiny");
+      f.querySelector("figcaption").appendChild(expandButton(a, flipped));
+      f.querySelector("svg").addEventListener("click", () => openLarger(a, flipped));   // the board itself opens it too
+      rowEl.appendChild(f);
+    }
+    main.appendChild(rowEl);
   }
   div.appendChild(main);
   if (node.children.length) div.appendChild(row(node.children, flipped, side));
@@ -181,7 +194,7 @@ function fitNotes() {
 // order of the tree (a board, then its first branch all the way down, then the next branch, ...).
 // The board you move to lands exactly where the current one sits: the first board's place on screen.
 function enableKeys() {
-  const figs = [...document.querySelectorAll("#tree figure:not(.aside):not(.empty)")];   // document order is that tree order
+  const figs = [...document.querySelectorAll("#tree figure:not(.aside):not(.tiny):not(.empty)")];   // document order is that tree order
   if (!figs.length) return;
   const treeEl = document.getElementById("tree");
   const top = f => f.getBoundingClientRect().top + scrollY;

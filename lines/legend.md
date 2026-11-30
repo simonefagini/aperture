@@ -141,16 +141,21 @@ CIRCLES  [%csl Gd4,Rf5]            one circle per item: colour + square
 - Items are separated by commas (spaces work too).
 - An arrow from a square to the same square is drawn as a circle.
 
-### `[%open]`: a tiny board instead of the comment
+### `[%open]`: the comment opens in a window
 
 ```text
 d4 d5 Bf4 {A long comment that would not fit beside the board. [%open]}
+~ d4 d5 Nf3 {The comment of a side board. [%open]}
 ```
 
-Put `[%open]` in a comment and the tree shows, in the place of that comment, a tiny
-board. Click it and the board opens larger, in a window, with the whole comment under
-it (click outside, the cross or Esc to close). It works on ordinary lines and on `~`
-side boards. You decide, line by line: without the code the comment stays as it is.
+Put `[%open]` in a comment and its text is no longer shown in the tree. Next to the
+board's caption there is a little arrow button instead (`2.Bf4 ⤢`): click it and the
+board opens larger, in a window, with the whole comment under it (click outside, the
+cross or Esc to close).
+
+On a `~` side board the board itself becomes tiny and moves under the board it hangs
+on, with its caption and the button next to it, so it can never end up off the screen.
+You decide, line by line: without the code the comment stays as it is.
 
 What the colours mean here:
 
