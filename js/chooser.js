@@ -1,13 +1,12 @@
 import { parse, board } from "./board.js?v=62";
 
-// the variations of each opening: a name, the page with its tree and its line file. The little board is the "@preview" of
-// the line file (and is drawn from its "@side"); a variation can instead give its own "moves" (shown as SAN and as the
-// little board, with "{[%cal ...]}" for marks), as the London ones do: their "@preview" is the home page's board.
+// the variations of each opening: a name, the page with its tree and its line file. The little board is the "@preview"
+// of the line file, drawn from its "@side": the same board wherever that line is shown.
 const OPENINGS = {
   london: {
     variations: [
-      { name: "Main line (Accelerated London)", moves: "d4 d5 Bf4 {[%cal Gc1f4]}", page: "london-main.html", file: "../lines/london/main.txt" },
-      { name: "2...c5 (Steinitz Countergambit)", moves: "d4 d5 Bf4 c5 {[%cal Gc5d4]}", page: "london-c5.html", file: "../lines/london/c5.txt" },
+      { name: "Main line (Accelerated London)", page: "london-main.html", file: "../lines/london/main.txt" },
+      { name: "2...c5 (Steinitz Countergambit)", page: "london-c5.html", file: "../lines/london/c5.txt" },
     ],
   },
   traps: {
@@ -46,10 +45,10 @@ function item(v, shown) {
   return a;
 }
 
-// the board of a variation and the side it is drawn from: its own moves, else the "@preview" and "@side" of its line file
+// the board of a variation and the side it is drawn from: the "@preview" and "@side" of its line file
 async function load(v) {
   const root = parse(await (await fetch(v.file)).text());
-  const preview = v.moves ? parse(`@preview ${v.moves}`).preview : root.preview;
+  const preview = root.preview;
   if (!preview) throw new Error(`${v.file} has no "@preview" line`);
   return { preview, flipped: root.side === "black" };
 }
