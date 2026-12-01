@@ -93,6 +93,10 @@ Make separate commits:
 Then report back with:
 - the number of arrows changed per file
 - a list of ambiguous arrows or highlights you left unchanged (file, line, arrow, reason)
+
+## 7. Export image button
+In the tool to recognize positions and in the lab one, I would also add a button to save a nice png.. nice to share it somehwere with friends...
+
 - any disagreements with the Scholar's Mate reference file
 - what caused the alignment problem and how you fixed it, with the before/after screenshots
 - how `@side` was implemented, a screenshot of one flipped board, and whether you added the per-line override
