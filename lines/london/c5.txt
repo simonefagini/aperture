@@ -10,6 +10,10 @@
 1. d4 d5 2. Bf4 c5 {[%cal Rc5d4]}
 ~~ 1. d4 d5 2. Bf4 c5 3. c3 Nc6 4. e3 Qb6 {After **3.c3 Nc6 4.e3 Qb6** (or **3.e3** and **4.c3**), White can be in some trouble: the **b2** pawn is under pressure. [%cal Rb6b2, Yd1b3, Yc5c4]}
 ~ 1. d4 d5 2. Bf4 c5 3. dxc5?! Nc6 4. Nf3 f6 5. e3 e5 6. Bg3 Bxc5 {Accepting the gambit with **3.dxc5?!** is not recommended. White gives up central control and Black easily wins the pawn back.<br>[Mason–Steinitz, London 1883](https://www.chessgames.com/perl/chessgame?gid=1002036): **3.dxc5?! Nc6 4.Nf3 f6 5.e3 e5 6.Bg3 Bxc5**.}
+
+
+
+
 1. d4 d5 2. Bf4 c5 3. Nc3 {[%cal Gc3d5L, Bd1d4]}
 ~ 1. d4 d5 2. Bf4 c5 3. e3 cxd4 4. exd4 {After **e3** and the exchange on **d4**, White leaves the typical London structure.<br>It's a *reversed Carlsbad*, the same pawn structure as the **Exchange Caro-Kann**, with the bishop already on f4.}
 1. d4 d5 2. Bf4 c5 3. Nc3 cxd4 
@@ -24,7 +28,8 @@
 ~ 1. d4 d5 2. Bf4 c5 3. Nc3 cxd4 4. Qxd4 e6 5. Bxb8 Rxb8 6. e4 a6?! 7. O-O-O {If Black tries to save the **a7** pawn with **6...a6?!**, after **7.O-O-O** Black can no longer take on **e4** (**…dxe4**) because of **Qxd8#**.[%csl Ra7][%cal Yd4d8]}
 1. d4 d5 2. Bf4 c5 3. Nc3 cxd4 4. Qxd4 e6 5. Bxb8 Rxb8 6. e4 dxe4 7. Qxa7 {[%cal Ga7b8]}
 1. d4 d5 2. Bf4 c5 3. Nc3 cxd4 4. Qxd4 e6 5. Bxb8 Rxb8 6. e4 dxe4 7. Qxa7 Bd7 {[%cal Bd8b8,Ga7b8]}
-1. d4 d5 2. Bf4 c5 3. Nc3 cxd4 4. Qxd4 e6 5. Bxb8 Rxb8 6. e4 dxe4 7. Qxa7 Bd7 8. O-O-O {Black's bishop on **d7** is now pinned to the queen: the rook on **d1** x-rays the queen through it.[%cal Gd1d8]}@empty
+1. d4 d5 2. Bf4 c5 3. Nc3 cxd4 4. Qxd4 e6 5. Bxb8 Rxb8 6. e4 dxe4 7. Qxa7 Bd7 8. O-O-O {Black's bishop on **d7** is now pinned to the queen: the rook on **d1** x-rays the queen through it.[%cal Gd1d8, Gf1b5]}
+@empty
 
 
 

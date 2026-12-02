@@ -2,4 +2,4 @@
 # side: white or black (the side the board is drawn from). preview: moves and marks, as in an "@preview" line of a line file.
 # The boards on the opening pages (the lists of variations) are not set here: each follows the "@preview" of its own line file.
 London System | pages/london.html | white | 1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. c3 c5 5. Nd2 Nc6 6. Ngf3 Bd6 7. Bg3 O-O 8. Bd3 {[%cal Gd3h7,Gh1h7,Gd1c2,Gf3e5]}
-Traps & Defences | pages/traps.html | black | 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 {[%cal Rf3f6, Gc6d4L]}
+Traps & Defences | pages/traps.html | black | 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 {[%cal Rf3f7, Rc4f7]}

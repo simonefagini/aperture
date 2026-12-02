@@ -1,6 +1,6 @@
 # Traps & Defences (Black): defence and traps against the Scholar's Mate attack. Every line is one board: all the moves from the start, SAN.
 @side black
-@preview 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 {[%cal Gc6d4L]}
+@preview 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 {[%cal Rf3f7, Rc4f7]}
 
 1. e4 e5 2. Qh5 {The queen comes out early, eyeing **e5** and **f7**.<br>Mostly referred to as the [Danvers Opening (ECO C20)](https://www.365chess.com/eco/C20).[%cal Rh5e5, Rh5f7]}
 ~ 1. e4 e5 2. Bc4 Nf6 {With **2.Bc4** the [Bishop's Opening (ECO C23)](https://www.365chess.com/eco/C23_Bishop's_opening), the best reply for Black is **2...Nf6**, the [Berlin Defence](https://www.365chess.com/eco/C24_Bishop's_opening_Berlin_defence), which already prevents the Scholar's Mate. [%cal Gf6h5L, Gf6e4L]}
@@ -14,12 +14,16 @@
 ~ 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. Ne2 {**Ne2** is the most solid move for White. The position is roughly equal. Black has different moves: **...Na5**, attacking the bishop on **c4**; **...d6**, defending **e5** and opening the diagonal for the light-squared bishop; and **...Bg7**, preparing to castle. [%cal Gc6a5L, Gd7d6, Gf8g7]}
 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? {[%cal Rg4g5]}
 ~ 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. c3?! {[%cal Gf8g7, Gc6a5L][%csl Rd4]} 
-1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 {[%cal Gc8g4, Gf6g4L, Gc5e4, Gc5b4, Gc6d4L]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 {[%cal Gc8g4, Gf6g4L, Gd5e4, Gd5c4, Gc6d4L]}
 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5
 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 {[%cal Gd4c2L]}
-1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 {[%cal Gd4c2L, Bd1d2]}
-1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 {[%cal Gd4c2L, Bd1d2, Gg4d1]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 {[%cal Gd4c2L, Bd1c2]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 {[%cal Gd4c2L, Bd1c2, Gg4d1, Bf6g4L]}
 ~ 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Ne2?? {**8.Ne2??** blocks the queen's own diagonal. After **8...Nf3+** the queen cannot take on **f3**, so **9.Kf1** is forced, and **9...Bh3#** is checkmate. [%cal Gd4f3L, Gg4h3][%open]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Be2 {[%cal Gd4e2L, Bg1e2L, Gg4e2]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Be2 Qxd5 {[%cal Gd5h1, Bf6g4L]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Be2 Qxd5 9. f3 {[%cal Rf3g4]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Be2 Qxd5 9. f3 {Note: The Bishop is not really under attack, because the Queen is x-raying the Rook in h1. Black can just castle. [%cal Rf3g4, Ge8c8, Gg4f5]}
 @empty
 
 
