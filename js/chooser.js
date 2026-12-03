@@ -12,7 +12,7 @@ const OPENINGS = {
   traps: {
     variations: [
       { name: "Defence against the Scholar's Mate", page: "traps-scholar.html", file: "../lines/traps/scholar.txt" },
-      { name: "Defence against the Fried Liver", page: "traps-fried-liver.html", file: "../lines/traps/fried-liver.txt" },
+      { name: "Defence against the Fried Liver (Fegatello)", page: "traps-fried-liver.html", file: "../lines/traps/fried-liver.txt" },
     ],
   },
 };
