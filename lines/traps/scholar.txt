@@ -22,8 +22,7 @@
 ~ 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Ne2?? {**8.Ne2??** blocks the queen's own diagonal. After **8...Nf3+** the queen cannot take on **f3**, so **9.Kf1** is forced, and **9...Bh3#** is checkmate. [%cal Gd4f3L, Gg4h3][%open]}
 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Be2 {[%cal Gd4e2L, Bg1e2L, Gg4e2]}
 1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Be2 Qxd5 {[%cal Gd5h1, Bf6g4L]}
-1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Be2 Qxd5 9. f3 {[%cal Rf3g4]}
-1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Be2 Qxd5 9. f3 {Note: The Bishop is not really under attack, because the Queen is x-raying the Rook in h1. Black can just castle. [%cal Rf3g4, Ge8c8, Gg4f5]}
+1. e4 e5 2. Qh5 Nc6 3. Bc4 g6 4. Qf3 Nf6 5. g4?? d5 6. exd5 Nd4 7. Qd1 Bxg4 8. Be2 Qxd5 9. f3 {"Note: the bishop is not really under attack, because the queen x-rays the rook on **h1**. Black can just castle. [%cal Rf3g4, Ge8c8, Gg4f5]}
 @empty
 
 
