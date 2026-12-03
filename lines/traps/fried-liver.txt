@@ -4,7 +4,7 @@
 @preview 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 {[%cal Rg5f7L, Rc4f7]}
 
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 {The Knight Attack: the knight and the bishop both aim at **f7**. [%cal Rg5f7L, Rc4f7]}
-~ @fen rnbqk2r/ppp2ppp/3p1n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R {With **1. e4 e5 2. Bc4 Nf6** we enter the **Berlin Defence**, and after **3. Nc3 Bc5** we reach the **Vienna Game: Anderssen Defence**, where it is not convenient for White to continue with the Fried Liver. [%cal Ge8g8, Gc5f2, Rf3g5L]}
+~ @fen rnbqk2r/ppp2ppp/3p1n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R {With **1. e4 e5 2. Bc4 Nf6** we enter the **Berlin Defence**: after **3. d3** it is still the Berlin Defence, while **3. Nc3 Bc5** leads to the **Vienna Game: Anderssen Defence**, where it is not convenient for White to continue with the Fried Liver. [%cal Ge8g8, Gc5f2, Rf3g5L]}
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 {A very common reply: the pawn hits the bishop and blocks its diagonal to **f7**. [%cal Gd5c4]}
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 {White takes, and the pawn on **d5** now attacks the knight on **c6**. [%cal Rd5c6]}
 ~ 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 {This recapture is a mistake: White can sacrifice with **6. Nxf7**, and that is the real Fried Liver (Fegatello). [%cal Rd1f3, Rg5f7L]}
