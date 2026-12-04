@@ -34,7 +34,7 @@
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 {White threatens to take in **b7** with a discovered check. [%cal Rc6b7, Rb5e8]}
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 {Here taking with the pawn also attacks White's bishop in **b5**. [%cal Gc6b5]}
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Bd3
-~~ 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 h6 9. Nf3 e4 10. Ne5 {**8. Be2 h6 9. Nf3 e4 10. Ne5**}
+~~ 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Be2 {The main line: **8. Be2 h6 9. Nf3 e4 10. Ne5** [%cal Gh7h6, Ge5e4, Yg5f3L,, Yf3e5L][%open]}
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Bd3 Nd5 {Centralizing the Knight with tempo and finishing the development with **Be6**. [%cal Gd8g5, Gf8d6, Yg5f3L]}
 @empty
 
