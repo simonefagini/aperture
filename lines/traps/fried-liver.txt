@@ -7,16 +7,34 @@
 ~ @fen rnbqk2r/ppp2ppp/3p1n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R {With **1. e4 e5 2. Bc4** we can enter in a **Berlin Defense** with **3. d3** or in a **Vienna Game: Anderssen Defense** where it is not convenient for White to continue with the Fried Liver. [%cal Ge8g8, Gc5f2, Rf3g5L]}
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 {A very common reply: the pawn hits the bishop and blocks its diagonal to **f7**. [%cal Gd5c4]}
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 {White takes, and the pawn on **d5** now attacks the knight on **c6**. [%cal Rd5c6]}
-~ 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd5 {This line is not good for White: []}
+~ 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd5 {This line is not good for White: [%cal Rd1f3, Rg5f7L]}
 
 
 
-1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 {Aggressive line for Black. [%cal Gc6d4L, Rg5f7L]} 
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 {Aggressive line for Black. [%cal Gc6d4L, Rg5f7L]}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 {[%cal Rg5f7L, Rc4f7]} 
+~ 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. c3 h6 {If White plays either **c3** or **Nc3**, we simply attcack the Knight in **g5**. [%cal Yb1c3L, Rc3d4, Gh6g5][%open]}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 Qxd6 {Here Black is provoking White, inviting him to complete the Fried Liver. The Queen in **d6** is still forkable.}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 Qxd6 7. Nxf7 {[%cal Rf7h8L, Rf7d6L]}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 Qxd6 7. Nxf7 Qc6 {Saving the Queen and looking at the pawn in **g2**. [%cal Rf7h8L, Gc6g2]}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 Qxd6 7. Nxf7 Qc6 8. Nxh8
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 Qxd6 7. Nxf7 Qc6 8. Nxh8 Qxg2 {[%cal Gg2h1, Gg2g1]}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 Qxd6 7. Nxf7 Qc6 8. Nxh8 Qxg2 9. Rf1 
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 Qxd6 7. Nxf7 Qc6 8. Nxh8 Qxg2 9. Rf1 Qe4+
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 Qxd6 7. Nxf7 Qc6 8. Nxh8 Qxg2 9. Rf1 Qe4+ 10. Be2 
+~ 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 Qxd6 7. Nxf7 Qc6 8. Nxh8 Qxg2 9. Rf1 Qe4+ 10. Qe2 {To avoid the mate, White can sacrifice the queen in **e2**.[%cal Gd4e2L, Bc4e2, Ge4c2][%open]}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nd4 6. d6 Qxd6 7. Nxf7 Qc6 8. Nxh8 Qxg2 9. Rf1 Qe4+ 10. Be2 Nf3# {Beautiful smothered mate (Matto affogato o Matto di Lucena).}
 @empty
 
 
 
 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 {[%cal Ga5c4L, Rg5f7L]} 
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+
+~~ 1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb3 {Here Black exchanges in **b3** and kick the Knight away with **h6** and **e4**.[%cal Ga5b3L, Gh7h6, Ge5e4, Yg5f3L, Ra2b3][%open]}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 {White threatens to take in **b7** with a discovered check. [%cal Rc6b7, Rb5e8]}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 {Here takin with the pawn also attackes White's bishop in **b5**. [%cal Gc6b5]}
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Bd3
+1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Na5 6. Bb5+ c6 7. dxc6 bxc6 8. Bd3 Nd5 {Centralizing the Knight with tempo and finishing the development with **Be6**.[%cal Gd8g5, Gf8d6, Yg5f3L]}
 @empty
-
 
