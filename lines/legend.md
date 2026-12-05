@@ -257,8 +257,9 @@ d4 d5 Bf4 c5 {[%cal Rc5d4] hits d4: answer with e3 or c3}
 
 - Down or Right arrow: next board. Up or Left arrow: previous board. The order
   is the tree's: a board, its first branch all the way down, then the next one.
-- Cmd-click (Ctrl-click on Windows/Linux) on a board: opens that position on
-  the chess.com analysis board in a new tab.
+- Cmd-click (Ctrl-click on Windows/Linux) on a board: opens the line's moves
+  on the chess.com analysis board in a new tab, standing on the last move (an
+  `@fen` side board opens just its position).
 - Hover a board: the last move turns green, plus any marks you wrote.
 
 ## 8. Things to remember

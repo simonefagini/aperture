@@ -1,4 +1,5 @@
 import { parse, board, showError } from "./board.js?v=63";
+import { chessComUrl } from "./chesscom.js?v=1";
 
 // last move with its number, e.g. "2.Bf4" or "1...d5"
 function label(moves, glyph = "") {
@@ -12,8 +13,8 @@ function makeFigure(node, flipped) {
   const fig = document.createElement("figure");
   if (node.empty) fig.className = "empty";   // the "@empty" board: faded, nothing to click
   fig.appendChild(board(node, flipped));
-  fig.addEventListener("click", e => {      // cmd/ctrl-click: open this position on the chess.com analysis board
-    if (e.metaKey || e.ctrlKey) window.open(`https://www.chess.com/analysis?fen=${encodeURI(node.fen)}&flip=${flipped}`, "_blank", "noopener");
+  fig.addEventListener("click", e => {      // cmd/ctrl-click: open this line (or an @fen position) on the chess.com analysis board
+    if (e.metaKey || e.ctrlKey) window.open(chessComUrl(node, flipped), "_blank", "noopener");
   });
   const cap = document.createElement("figcaption");
   cap.textContent = label(node.moves, node.glyph);

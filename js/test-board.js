@@ -1,5 +1,6 @@
 import { parse, board, showError } from "./board.js?v=63";
 import { saveCard } from "./export.js?v=3";
+import { chessComUrl } from "./chesscom.js?v=1";
 
 // a board that follows what you type: SAN, move numbers, ! ? $7, and the { [%cal ...] [%csl ...] [%sqr ...] } marks;
 // "@fen <fen> [moves]" starts from any position (paste a whole FEN)
@@ -57,8 +58,8 @@ function showProblem() {
 
 input.addEventListener("input", update);
 document.getElementById("save").addEventListener("click", e => saveCard(node, flipped, label(node, input.value.trim().startsWith("@fen")).trim(), e));
-document.getElementById("open").addEventListener("click", () =>   // the same as cmd-click on the tree page: this position on the chess.com analysis board
-  window.open(`https://www.chess.com/analysis?fen=${encodeURI(node.fen)}&flip=${flipped}`, "_blank", "noopener"));
+document.getElementById("open").addEventListener("click", () =>   // the same as cmd-click on the tree page: this line (or an @fen position) on the chess.com analysis board
+  window.open(chessComUrl(node, flipped), "_blank", "noopener"));
 input.addEventListener("keydown", e => {
   if (e.key === "Escape" && debugging) debugging = false;                          // Esc closes the panel
   else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) debugging = !debugging;  // ctrl/cmd-Enter toggles it
