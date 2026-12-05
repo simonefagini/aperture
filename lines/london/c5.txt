@@ -2,7 +2,7 @@
 # Reference: https://en.wikibooks.org/wiki/Chess_Opening_Theory/1._d4/1...d5/2._Bf4/2...c5
 # See lines/legend.md for the syntax. The lines are left to study.
 @side white
-@preview 1. d4 d5 2. Bf4 c5 {[%cal Rc5d4]}
+@preview 1. d4 d5 2. Bf4 c5
 
 1. d4
 1. d4 d5

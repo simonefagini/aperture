@@ -3,7 +3,7 @@
 # the same moves and play something else. Optional {comment} after the last move.
 @side white
 # the board shown on the opening page (the home page has its own, in lines/home.txt)
-@preview 1. d4 d5 2. Bf4 {[%cal Gc1f4]}
+@preview 1. d4 d5 2. Bf4
 
 1. d4
 ~ @fen 8/8/8/8/3P1B2/2P1P3/PP3PPP/8 {The London is a system: White builds the same **c3–d4–e3 triangle** against almost any defense, getting the bishop to **f4** before **e3** locks it in.}
