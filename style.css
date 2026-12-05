@@ -178,6 +178,9 @@ body.study .layer, body.study figure:hover .layer { opacity: 0; }
 
 /* the "@empty" board at the end of a line: faded, like the placeholders on the home page */
 figure.empty { opacity: .4; pointer-events: none; }
+/* the "@gap" slot between a board and its parent: a board's place, with three grey dots in the middle */
+figure.gap { pointer-events: none; }
+figure.gap circle { fill: var(--muted); }
 /* study mode: no coordinates either */
 body.study .coord { display: none; }
 

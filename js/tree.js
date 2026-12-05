@@ -1,4 +1,4 @@
-import { parse, board, showError } from "./board.js?v=63";
+import { parse, board, showError } from "./board.js?v=64";
 import { chessComUrl } from "./chesscom.js?v=1";
 
 // last move with its number, e.g. "2.Bf4" or "1...d5"
@@ -18,6 +18,27 @@ function makeFigure(node, flipped) {
   });
   const cap = document.createElement("figcaption");
   cap.textContent = label(node.moves, node.glyph);
+  fig.appendChild(cap);
+  return fig;
+}
+
+// "@gap": boards are left out between a board and its parent. The slot takes exactly a board's place (the same svg box
+// and a caption line, so the rows stay aligned) and shows three grey dots. It is not a board: no marks, no click, no key stop.
+const BLANK = { fen: "8/8/8/8/8/8/8/8 w - - 0 1", moves: [], arrows: [], rings: [] };
+function gapSlot(flipped) {
+  const fig = document.createElement("figure");
+  fig.className = "gap";
+  fig.setAttribute("aria-label", "moves left out");
+  const svg = board(BLANK, flipped);   // only for its box: the board's own viewBox, with the coordinates' room
+  const dots = [3.5, 4, 4.5].map(y => {
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("cx", 4); c.setAttribute("cy", y); c.setAttribute("r", 0.09);
+    return c;
+  });
+  svg.replaceChildren(...dots);
+  fig.appendChild(svg);
+  const cap = document.createElement("figcaption");
+  cap.textContent = "\u00a0";   // an empty caption line, as tall as a move's
   fig.appendChild(cap);
   return fig;
 }
@@ -107,6 +128,7 @@ function block(node, side, flipped, branching) {
   div.className = branching ? "block branching" : "block";
   const main = document.createElement("div");
   main.className = "main";
+  if (node.gap) div.appendChild(gapSlot(flipped));   // between this board and its parent
   const fig = makeFigure(node, flipped);
   if (node.comment && !node.open) fig.appendChild(note(node.comment, side));
   if (node.comment && node.open) fig.querySelector("figcaption").appendChild(expandButton(node, flipped));   // [%open]: the comment opens in a window
@@ -119,6 +141,11 @@ function block(node, side, flipped, branching) {
     for (const a of list) {
       const f = makeFigure(a, flipped);
       f.classList.add("aside");
+      if (a.gap) {                                              // "@gap": the slot above this side board, the same size as it
+        const g = col.appendChild(gapSlot(flipped));
+        g.classList.add("aside");
+        if (a.comment && a.open) g.classList.add("tiny");
+      }
       if (a.comment && a.open) {                                // [%open]: a tiny board with the button, no comment text
         f.classList.add("tiny");
         f.querySelector("figcaption").appendChild(expandButton(a, flipped));
@@ -151,7 +178,8 @@ function row(nodes, flipped, parentSide) {
 // in place when its parent is measured.
 function alignParents(tree) {
   const mains = [...tree.querySelectorAll(".block > .main")];
-  mains.forEach(m => m.style.transform = "");
+  const slide = (m, t) => { m.style.transform = t; if (m.previousElementSibling?.matches("figure.gap")) m.previousElementSibling.style.transform = t; };   // a gap slot goes with its board
+  mains.forEach(m => slide(m, ""));
   const mid = r => r.left + r.width / 2;
   for (const main of mains.reverse()) {
     const kids = main.parentElement.querySelector(":scope > .kids");
@@ -159,7 +187,7 @@ function alignParents(tree) {
     const first = kids.firstElementChild.querySelector(":scope > .main").getBoundingClientRect();
     const last = kids.lastElementChild.querySelector(":scope > .main").getBoundingClientRect();
     const dx = (mid(first) + mid(last)) / 2 - mid(main.getBoundingClientRect());
-    if (Math.abs(dx) > .5) main.style.transform = `translateX(${dx}px)`;
+    if (Math.abs(dx) > .5) slide(main, `translateX(${dx}px)`);
   }
 }
 
@@ -205,7 +233,7 @@ function fitNotes() {
 // order of the tree (a board, then its first branch all the way down, then the next branch, ...).
 // The board you move to lands exactly where the current one sits: the first board's place on screen.
 function enableKeys() {
-  const figs = [...document.querySelectorAll("#tree figure:not(.aside):not(.tiny):not(.empty)")];   // document order is that tree order
+  const figs = [...document.querySelectorAll("#tree figure:not(.aside):not(.tiny):not(.empty):not(.gap)")];   // document order is that tree order
   if (!figs.length) return;
   const treeEl = document.getElementById("tree");
   const top = f => f.getBoundingClientRect().top + scrollY;

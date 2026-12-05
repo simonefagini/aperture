@@ -1,4 +1,4 @@
-import { parse, board, showError } from "./board.js?v=63";
+import { parse, board, showError } from "./board.js?v=64";
 
 // the cards on the home page are listed in lines/home.txt: name | page | side | preview, one per line
 const HOME = "lines/home.txt";

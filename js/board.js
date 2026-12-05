@@ -73,9 +73,12 @@ export function parse(text, file = "the line file") {
   const byKey = new Map([["", root]]);
   const nodes = [];
   let lastNode = null;   // the board a "~" line hangs on: the last ordinary line
+  let gapAbove = null;   // the line number of an "@gap" on its own line, waiting for the board below it
+  const gapWarn = (lineNo, why) => console.warn(`${file}: line ${lineNo}: "@gap" ${why}; ignored`);
   const handle = ([lineNo, raw]) => {
     let line = raw.trim();
-    if (!line || line.startsWith("#")) return;
+    if (!line || line.startsWith("#")) return "skip";
+    if (line === "@gap") { gapAbove = lineNo; return "skip"; }   // "@gap" on its own line: for the board on the line below
     if (/^@side(\s|$)/.test(line)) {                  // "@side white|black": the side the file is studied from; its boards are drawn from there
       const side = line.slice(5).trim().toLowerCase();
       if (side !== "white" && side !== "black") throw new Error(`line ${lineNo}: "@side" must be "white" or "black"`);
@@ -117,11 +120,12 @@ export function parse(text, file = "the line file") {
       fromFen = true;
     }
     const moves = [];
-    let comment = "", last, more = false, pending = null, glyph = "";
+    let comment = "", last, more = false, gap = gapAbove !== null, pending = null, glyph = "";
     const seen = {};   // how many times each token has appeared, to point at the right one in an error
     for (const [, c, tok] of line.matchAll(/\{([^}]*)\}|(\S+)/g)) {
       if (c !== undefined) { comment = c; continue; }   // a {comment} belongs to the move before it
       if (tok === "@empty") { more = true; continue; } // "@empty" after a line: an empty board after it, to suggest the line goes on
+      if (tok === "@gap") { gap = true; continue; }    // "@gap" in a line: boards are left out between this board and its parent
       seen[tok] = (seen[tok] ?? -1) + 1;
       let move = tok;
       const num = /^(\d+)(\.+)(.*)$/.exec(tok);   // an optional move number: "3." "3.e3" "3..." "3...Nf6"
@@ -154,11 +158,18 @@ export function parse(text, file = "the line file") {
     const from = sqr.from ?? last?.from, to = sqr.to ?? last?.to;
     if (last?.san.endsWith("+")) sqr.checks.push(kingSquare(game));   // check: the king in check gets a red square
     const mated = last?.san.endsWith("#") ? kingSquare(game) : undefined;   // checkmate: that king is laid upside down
+    if (gap && (noteId || isPreview)) { gapWarn(lineNo, `has no place on ${noteId ? "an \"@note\"" : "the \"@preview\""}`); gap = false; gapAbove = null; }   // not in the tree
     if (noteId) { root.notes.set(noteId, { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, arrows, rings }); return; }
     if (isPreview) { root.preview = { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, arrows, rings }; return; }
     if (isAside) {
       if (!lastNode) throw new Error(`line ${lineNo}: a "~" line needs a board above it`);
-      lastNode.asides.push({ moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, open, arrows, rings, side: asideSide });
+      if (gap) {   // a side board's parent is the board it hangs on: the gap needs a line that goes on from it, two moves or more
+        const goesOn = !fromFen && lastNode.moves.every((m, i) => moves[i] === m);
+        if (!goesOn) { gapWarn(lineNo, "on a side board needs a line that goes on from the board it hangs on"); gap = false; }
+        else if (moves.length - lastNode.moves.length === 1) { gapWarn(lineNo, "on a line one move after its parent leaves nothing out"); gap = false; }
+      }
+      gapAbove = null;
+      lastNode.asides.push({ moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, open, arrows, rings, side: asideSide, gap });
       return;
     }
     const key = moves.join(" ");
@@ -173,24 +184,36 @@ export function parse(text, file = "the line file") {
       if (sqr.to) same.to = sqr.to;
       same.arrows.push(...arrows); same.rings.push(...rings);
       if (more) same.more = true;
+      if (gap) { same.gap = true; same.gapLine = lineNo; }
+      gapAbove = null;
       lastNode = same;
       return;
     }
-    const node = { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, open, arrows, rings, asides: [], children: [], more };
+    const node = { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, open, arrows, rings, asides: [], children: [], more, gap };
+    if (gap) node.gapLine = lineNo;   // for the warning, if its parent turns out to be too close
+    gapAbove = null;
     byKey.set(key, node);
     nodes.push(node);
     lastNode = node;
   };
   logicalLines(text).forEach(entry => {   // an error carries its line, so the page can show it
-    try { handle(entry); } catch (e) {
-      if (/^\s*@note(\s|$)/.test(entry[1])) { console.warn(`${file}: ${e.message}; the note is skipped`); return; }   // a broken note: skipped
-      e.lineNo = entry[0]; e.source = entry[1]; throw e;
+    const waiting = gapAbove;
+    let done;
+    try { done = handle(entry); } catch (e) {
+      if (/^\s*@note(\s|$)/.test(entry[1])) { console.warn(`${file}: ${e.message}; the note is skipped`); done = null; }   // a broken note: skipped
+      else { e.lineNo = entry[0]; e.source = entry[1]; throw e; }
     }
+    if (done !== "skip" && waiting !== null && gapAbove === waiting) { gapWarn(waiting, "is not above a board"); gapAbove = null; }
   });
+  if (gapAbove !== null) gapWarn(gapAbove, "is not above a board");
   for (const node of nodes) {   // parent = longest listed prefix (else the start position)
     let n = node.moves.length - 1;
     while (n > 0 && !byKey.has(node.moves.slice(0, n).join(" "))) n--;
-    byKey.get(node.moves.slice(0, n).join(" ")).children.push(node);
+    const parent = byKey.get(node.moves.slice(0, n).join(" "));
+    parent.children.push(node);
+    if (node.gap && parent === root) { gapWarn(node.gapLine, "on a board with no parent board"); node.gap = false; }
+    else if (node.gap && node.moves.length - parent.moves.length === 1) { gapWarn(node.gapLine, "on a line one move after its parent leaves nothing out"); node.gap = false; }
+    delete node.gapLine;
   }
   for (const node of nodes)   // "@empty": a faded, empty board after a line that has no replies of its own
     if (node.more && !node.children.length) node.children.push({ moves: [], fen: EMPTY_FEN, empty: true, comment: "", arrows: [], rings: [], asides: [], children: [] });

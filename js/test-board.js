@@ -1,5 +1,5 @@
-import { parse, board, showError } from "./board.js?v=63";
-import { saveCard } from "./export.js?v=3";
+import { parse, board, showError } from "./board.js?v=64";
+import { saveCard } from "./export.js?v=4";
 import { chessComUrl } from "./chesscom.js?v=1";
 
 // a board that follows what you type: SAN, move numbers, ! ? $7, and the { [%cal ...] [%csl ...] [%sqr ...] } marks;

@@ -85,6 +85,20 @@ d4 d5 Bf4 Nf6 e3
 d4 d5 Bf4 Nf6 e3 @empty
 ```
 
+`@gap` marks that boards are left out: a line can jump several moves ahead of
+its parent board (from move 5 straight to move 8), and `@gap` puts a slot with
+three grey dots between the two boards, the size of a board, so the rows stay
+aligned. Write it at the end of the line, or on its own line directly above it.
+It works on `~` / `~~` side boards too (the slot goes above the side board).
+It is ignored, with a warning in the console, on a board with no parent board
+and on a line only one move after its parent. `@gap` and `@empty` can be on the
+same line: `@gap` goes above the board, `@empty` below.
+
+```text
+1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Bf5
+1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Bf5 6. Qb3 Qc8 7. Ngf3 e6 8. Be2 Be7 @gap
+```
+
 Marks (`[%cal ...]`, `[%csl ...]`) can go on
 any line and are not shown as text.
 A knight arrow can be bent in an L: add L (the long leg first) or l (the short

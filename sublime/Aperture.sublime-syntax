@@ -27,7 +27,7 @@ contexts:
       captures:
         1: keyword.control.aperture
         2: entity.name.label.note.aperture
-    - match: '@(?:preview|empty|side)\b'
+    - match: '@(?:preview|empty|gap|side)\b'
       scope: keyword.control.aperture
     # { a comment, that can run over several lines }
     - match: '\{'
