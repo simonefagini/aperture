@@ -19,8 +19,8 @@ const OPENINGS = {
 };
 
 // "d4 d5 Bf4" -> "1. d4 d5 2. Bf4"
-function numbered(moves) {
-  return moves.map((m, i) => (i % 2 ? "" : `${i / 2 + 1}. `) + m).join(" ");
+function numbered(moves) {   // a move number never ends a line: a no-break space joins it to its move
+  return moves.map((m, i) => (i % 2 ? "" : `${i / 2 + 1}.\u00a0`) + m).join(" ");
 }
 
 const PLACEHOLDERS = 3;
