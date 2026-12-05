@@ -7,48 +7,6 @@
 
 ## Tasks
 
-### 1. London comments: bold squares and moves, and merge the 2.Bf4 comment
-
-**Files:** `lines/london/main.txt`, `lines/london/c5.txt`
-
-**What to do:** replace each line below, matched by its move string (the part before `{`), with the new version given here. Change nothing else in the files.
-
-Rules:
-- Only the comment text inside `{ }` changes. The move strings, annotations (`?`, `!`, `?!`…), `~` / `~~` prefixes, `@` directives, `[%cal]` / `[%csl]` / `[%sqr]` blocks and line order all stay exactly as they are.
-- Most changes only add `**…**` around squares and moves that weren't bold. The only change to the wording is in the `2. Bf4` comment of `main.txt`, which is rewritten (merged, so it no longer mentions **Nc3** twice).
-- If a line in the file doesn't match its move string here, or its comment already differs from what you expect, don't edit it; report it.
-
-**`lines/london/main.txt`**
-
-```
-~ @fen 8/8/8/8/3P1B2/2P1P3/PP3PPP/8 {The London is a system: White builds the same **c3–d4–e3 triangle** against almost any defense, getting the bishop to **f4** before **e3** locks it in.}
-~ 1. d4 Nf6 {The other main reply for Black, leading to Indian setups: King's Indian or Grünfeld (**…g6**), Queen's Indian (**…b6**), etc.}
-1. d4 d5 2. Bf4 {**Bf4 before e3.**<br>Often called the *Accelerated London*; the main London move order since the 2010s.<br>The bishop comes out first and the g1 knight stays flexible: **Nd2**, **Nf3**, or **Nc3** for the Jobava London, depending on Black's setup. There's also no knight on **f3** for **…Bg4** to pin.}
-~ 1. d4 d5 2. Nf3 {**Nf3** keeps the dark-squared bishop uncommitted, so White can still choose **c4**, **e3**, **Bg5** or **Bf4** depending on Black's setup. It was the original setup of the London System, named after London 1922.}
-1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. c3 c5 5. Nd2 {With the bishop gone from **c1**, the **b2 pawn** is undefended: Black's typical idea after **…c5** is **…Qb6**. **Nd2** becomes especially important to allow **Rb1** and defend **b2**.[%cal Yd8b6,Ga1b1][%csl Rb2]}
-~ @fen r3kb1r/pp2pppp/1qn2n2/3p1b2/2pP1B2/2P1PN2/PPQ2PPP/RN2KB1R {In some cases, where the pawn is still on **e7**, **Qxf5** loses to **…Qxb2**, and **…Qxa1** follows. <br> White must keep **b2** defended, usually with the **passive Qc1**. [%csl Ye7][%cal Gc2c1, Rb6b2][%sqr Sc8,Ef5]}
-```
-
-**`lines/london/c5.txt`**
-
-```
-~ 1. d4 d5 2. Bf4 c5 3. e3 cxd4 4. exd4 {After **e3** and the exchange on **d4**, White leaves the typical London structure.<br>It's a *reversed Carlsbad*, the same pawn structure as the **Exchange Caro-Kann**, with the bishop already on **f4**.}
-1. d4 d5 2. Bf4 c5 3. Nc3 cxd4 4. Qxd4 e6 5. Bxb8 {On a normal development move such as **…e6** or **…Nf6**, White takes the knight on **b8**, giving up the bishop but avoiding an attack on the queen with **…Nc6**.}
-```
-
-**Also check:** the last line of `lines/london/main.txt` was a stray `1.d4` (no space, no comment). If it's still there, report it and ask before deleting it, since it may be intentional.
-
-**Verify before committing:**
-- `git diff --word-diff`: the only changes are inside the comments of the 8 lines above
-- every line in both files still parses, and the page renders with the same number of boards as before
-- the bold renders correctly on the site (no stray `**` showing)
-
-**Commit:** `London: bold squares/moves in comments; merge 2.Bf4 comment`
-
-**When done:** remove this task from the memo and report what you changed and anything you skipped.
-
----
-
 ### 2. New feature: footnote boards (`@note`)
 
 **Goal:** a link inside a comment that opens a board in the same window used by `[%open]`, without adding a node to the tree. It's for side ideas, traps or "what if" positions that would clutter the tree as `~` boards.
