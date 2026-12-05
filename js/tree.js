@@ -22,9 +22,9 @@ function makeFigure(node, flipped) {
   return fig;
 }
 
-// "@gap": boards are left out between a board and its parent. In the normal space between them (the rows stay aligned) a
-// chain of three grey dots runs from behind the parent's move (its caption, on a plate of the page colour) to behind the
-// top edge of this board, as if the line went on underneath. The dots are not a board: no marks, no click, no key stop.
+// "@gap": boards are left out between a board and its parent. The board gets a little more room above it, and a chain of
+// four grey dots runs from behind the parent's move (its caption, on a plate of the page colour) to behind the top edge
+// of this board, as if the line went on underneath. The dots are not a board: no marks, no click, no key stop.
 // They depend on where both boards land, so they are drawn after the layout (and again whenever it changes).
 function drawChains(tree) {
   tree.querySelectorAll(".gapchain").forEach(e => e.remove());
@@ -40,10 +40,10 @@ function drawChains(tree) {
     const chain = document.createElement("div");
     chain.className = "gapchain";
     chain.setAttribute("aria-hidden", "true");
-    for (let i = 0; i <= 2; i++) {   // hidden behind the move, in the open, half under the board
+    for (let i = 0; i <= 3; i++) {
       const dot = chain.appendChild(document.createElement("span"));
       dot.style.left = `${x - origin.left}px`;
-      dot.style.top = `${y1 + (y2 - y1) * i / 2 - origin.top}px`;
+      dot.style.top = `${y1 + (y2 - y1) * i / 3 - origin.top}px`;
     }
     parentFig.classList.add("gap-parent");   // its caption gets the plate the first dot hides behind
     parentMain.prepend(chain);                // first in the board above: both boards and the move are drawn over it
@@ -135,7 +135,7 @@ function block(node, side, flipped, branching) {
   div.className = branching ? "block branching" : "block";
   const main = document.createElement("div");
   main.className = "main";
-  if (node.gap) main.classList.add("gapped");   // "@gap": the chain of dots above it (drawChains)
+  if (node.gap) main.classList.add("gapped");   // "@gap": more room above, and the chain of dots (drawChains)
   const fig = makeFigure(node, flipped);
   if (node.comment && !node.open) fig.appendChild(note(node.comment, side));
   if (node.comment && node.open) fig.querySelector("figcaption").appendChild(expandButton(node, flipped));   // [%open]: the comment opens in a window
