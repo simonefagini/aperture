@@ -4,3 +4,6 @@
 @preview 1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Bf5
 
 1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Bf5
+~ @fen r3kb1r/pp2pppp/1qn2n2/2pp1b2/3P1B2/2P1PN2/PP1N1PPP/R2QKB1R {Here we need to be careful **Qb3** doesn't really work because of **d4**. The suggested move here is **Nh4**. [%cal Rb6b2, Rf5c2, Bd1b3, Yc5c4, Gf3h4L]}
+
+ 
