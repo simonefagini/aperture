@@ -1,0 +1,6 @@
+# London System: Bf5 setups (…Bf5 before …e6). Every line is one board: all the moves from the start, SAN.
+# See lines/legend.md for the syntax.
+@side white
+@preview 1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Bf5
+
+1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Bf5

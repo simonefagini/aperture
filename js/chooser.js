@@ -7,6 +7,7 @@ const OPENINGS = {
     variations: [
       { name: "Main line (Accelerated London)", page: "london-main.html", file: "../lines/london/main.txt" },
       { name: "2...c5 (Steinitz Countergambit)", page: "london-c5.html", file: "../lines/london/c5.txt" },
+      { name: "Bf5 setups", page: "london-bf5.html", file: "../lines/london/bf5.txt" },
     ],
   },
   traps: {
