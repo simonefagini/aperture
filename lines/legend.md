@@ -86,9 +86,9 @@ d4 d5 Bf4 Nf6 e3 @empty
 ```
 
 `@gap` marks that boards are left out: a line can jump several moves ahead of
-its parent board (from move 5 straight to move 8), and `@gap` gives the board a
-little more room above it, with a chain of grey dots coming from behind the
-parent's move and going behind the board, as if the line went on underneath.
+its parent board (from move 5 straight to move 8), and `@gap` puts a chain of
+grey dots between the two boards, coming from behind the parent's move and going
+behind the board, as if the line went on underneath. The rows stay aligned.
 Write it at the end of the line, or on its own line directly above it.
 It is only for the boards of the tree: it is ignored, with a warning in the
 console, on a `~` / `~~` side board, on a board with no parent board and on a
