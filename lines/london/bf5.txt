@@ -40,6 +40,7 @@
 1. d4 d5 2. Bf4 Bf5
 1. d4 d5 2. Bf4 Bf5 3. e3 e6 4. Bd3 {[%cal Gd3f5]}
 1. d4 d5 2. Bf4 Bf5 3. e3 e6 4. Bd3 Bxd3 5. Qxd3 {Now the normal London setup: **Nf3**, **c3**, **Nbd2**.}
+@gap
 1. d4 d5 2. Bf4 Bf5 3. e3 e6 4. Bd3 Bxd3 5. Qxd3 Nf6 6. Nf3 c5 7. c3 Nc6 8. Nbd2 Bd6 9. Bg3 Bxg3 10. hxg3 {[%cal Gh1h6, Gf3e5L]}
 ~~ 1. d4 d5 2. Bf4 Bf5 3. e3 e6 4. Bd3 Bxd3 5. Qxd3 Nf6 6. Nf3 c5 7. c3 c4 8. Qe2 {After **…c4**, plan the **b3** and **e4** breaks. [%cal Gb2b3, Ge3e4][%open]}
 @empty
