@@ -192,8 +192,8 @@ function alignParents(tree) {
   }
 }
 
-// Side-board comments stand beside their board; where a branch puts that near the edge of the screen they would be
-// clipped. Measure them and make just those paragraphs narrower (never below ~7rem).
+// Comments stand beside their board; where a branch puts that near the edge of the screen they would be clipped, or
+// push the first board off the middle. Measure them and make just those paragraphs narrower (never below ~7rem).
 function fitNotes() {
   const tree = document.getElementById("tree");
   alignParents(tree);
@@ -206,6 +206,17 @@ function fitNotes() {
   kids.style.paddingLeft = kids.style.paddingRight = "";
   const trunk = tree.querySelector(".block > .main");
   const centre = trunk.getBoundingClientRect().left + trunk.getBoundingClientRect().width / 2;
+  // comments that would stick out of the screen around the first board get narrower (never below ~7rem): they wrap
+  // onto more lines, and the first board can stay in the middle
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const screenLeft = centre - (tree.clientWidth - 1) / 2 + 8, screenRight = centre + (tree.clientWidth - 1) / 2 - 8;
+  for (const n of tree.querySelectorAll(".note")) {
+    n.style.width = "";
+    if (getComputedStyle(n).position !== "absolute") continue;   // under its board: nothing sticks out
+    const r = n.getBoundingClientRect();
+    const over = Math.max(screenLeft - r.left, r.right - screenRight, 0);
+    if (over) n.style.width = `${Math.max(7 * rem, r.width - over)}px`;
+  }
   const box = kids.getBoundingClientRect();
   let left = box.left, right = box.right;
   for (const e of tree.querySelectorAll(".asides, .note")) {
@@ -222,15 +233,6 @@ function fitNotes() {
   }
   kids.style.paddingLeft = `${wantLeft - (centre - box.left)}px`;
   kids.style.paddingRight = `${wantRight - (box.right - centre)}px`;
-  const notes = [...tree.querySelectorAll(".aside .note")];
-  notes.forEach(n => n.style.width = "");
-  const edge = tree.getBoundingClientRect(), min = 7 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-  for (const n of notes) {
-    if (getComputedStyle(n).position !== "absolute") continue;   // under its board: nothing to clip
-    const r = n.getBoundingClientRect();
-    const over = Math.max(edge.left + 8 - r.left, r.right - (edge.right - 8), 0);
-    if (over) n.style.width = `${Math.max(min, r.width - over)}px`;
-  }
   drawChains(tree);
 }
 
