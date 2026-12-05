@@ -131,6 +131,9 @@ figure:hover .layer, body.marks .layer { opacity: 1; }
 /* links inside comments */
 .note a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .note a:hover { color: var(--hover-color); }
+/* [text](#id): a link to a footnote board ("@note"), dotted and with a small arrow, unlike a web link */
+.note a.notelink { text-decoration-style: dotted; text-decoration-thickness: 1.5px; cursor: pointer; }
+.note a.notelink::after { content: "⤢"; display: inline-block; margin-left: .12em; font-size: .8em; text-decoration: none; }
 
 #stepper { position: fixed; right: .75rem; bottom: .75rem; display: flex; flex-direction: column; z-index: 5; }
 #stepper button {

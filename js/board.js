@@ -65,8 +65,11 @@ function logicalLines(text) {
 }
 
 // ---- parse: every line is one board; its parent is the nearest listed shorter line ----
-export function parse(text) {
-  const root = { moves: [], fen: new Chess().fen(), side: "white", comment: "", arrows: [], rings: [], asides: [], children: [] };
+// "@note <id> <moves> {comment}": a footnote board, outside the tree, opened by a [text](#id) link in a comment.
+// A broken note never breaks the page: it is skipped with a console warning naming the file ("file", for the warnings only).
+export const NOTE_LINK = /\[([^\]]+)\]\(#([^)\s]*)\)/g;   // [text](#id) in a comment
+export function parse(text, file = "the line file") {
+  const root = { moves: [], fen: new Chess().fen(), side: "white", comment: "", arrows: [], rings: [], asides: [], children: [], notes: new Map() };
   const byKey = new Map([["", root]]);
   const nodes = [];
   let lastNode = null;   // the board a "~" line hangs on: the last ordinary line
@@ -93,9 +96,18 @@ export function parse(text) {
     }
     const isPreview = line.startsWith("@preview");   // "@preview <moves>": the board shown on the home page
     if (isPreview) line = line.slice("@preview".length).trim();
+    let noteId = null;                               // "@note <id> <moves or @fen> {comment}": a footnote board
+    if (/^@note(\s|$)/.test(line)) {
+      const m = /^@note\s+(\S+)\s*([\s\S]*)$/.exec(line);
+      if (!m) throw new Error(`line ${lineNo}: "@note" needs an id and a position`);
+      if (!/^[a-z0-9-]+$/.test(m[1])) throw new Error(`line ${lineNo}: "${m[1]}" is not a note id (lowercase letters, digits and -)`);
+      if (root.notes.has(m[1])) throw new Error(`line ${lineNo}: the note "${m[1]}" is already defined`);
+      noteId = m[1];
+      line = m[2];
+    }
     let game = new Chess(), fromFen = false;
     if (line.startsWith("@fen")) {                  // "~ @fen <pieces> [moves] {comment}": any position, as a side board
-      if (!isAside) throw new Error(`line ${lineNo}: "@fen" only works on a "~" line (a side board)`);
+      if (!isAside && !noteId) throw new Error(`line ${lineNo}: "@fen" only works on a "~" line (a side board) or an "@note"`);
       const [placement = "", ...rest] = line.slice(4).trim().split(/\s+/);   // the piece placement, then optionally a whole FEN's other fields
       const fields = ["w", "-", "-", "0", "1"], shape = [/^[wb]$/, /^(-|[KQkq]+)$/, /^(-|[a-h][36])$/, /^\d+$/, /^\d+$/];
       for (let i = 0; i < 5 && rest.length && shape[i].test(rest[0]); i++) fields[i] = rest.shift();   // what is not given is assumed
@@ -134,11 +146,15 @@ export function parse(text) {
       catch (e) { throw fail(`line ${lineNo}: "${move}" is not a legal move here`, tok, seen[tok]); }
       comment = "";                                       // only a comment after the last move counts
     }
-    if (!moves.length && !fromFen) return;
+    if (!moves.length && !fromFen) {
+      if (noteId) throw new Error(`line ${lineNo}: the note "${noteId}" has no position`);
+      return;
+    }
     const { note, arrows, rings, sqr, open } = marksIn(comment, lineNo);
     const from = sqr.from ?? last?.from, to = sqr.to ?? last?.to;
     if (last?.san.endsWith("+")) sqr.checks.push(kingSquare(game));   // check: the king in check gets a red square
     const mated = last?.san.endsWith("#") ? kingSquare(game) : undefined;   // checkmate: that king is laid upside down
+    if (noteId) { root.notes.set(noteId, { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, arrows, rings }); return; }
     if (isPreview) { root.preview = { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, arrows, rings }; return; }
     if (isAside) {
       if (!lastNode) throw new Error(`line ${lineNo}: a "~" line needs a board above it`);
@@ -166,7 +182,10 @@ export function parse(text) {
     lastNode = node;
   };
   logicalLines(text).forEach(entry => {   // an error carries its line, so the page can show it
-    try { handle(entry); } catch (e) { e.lineNo = entry[0]; e.source = entry[1]; throw e; }
+    try { handle(entry); } catch (e) {
+      if (/^\s*@note(\s|$)/.test(entry[1])) { console.warn(`${file}: ${e.message}; the note is skipped`); return; }   // a broken note: skipped
+      e.lineNo = entry[0]; e.source = entry[1]; throw e;
+    }
   });
   for (const node of nodes) {   // parent = longest listed prefix (else the start position)
     let n = node.moves.length - 1;
@@ -175,6 +194,11 @@ export function parse(text) {
   }
   for (const node of nodes)   // "@empty": a faded, empty board after a line that has no replies of its own
     if (node.more && !node.children.length) node.children.push({ moves: [], fen: EMPTY_FEN, empty: true, comment: "", arrows: [], rings: [], asides: [], children: [] });
+  // links to notes: an unknown id is shown as plain text, a note nobody links to is never seen; warn about both
+  const comments = [...nodes, ...nodes.flatMap(n => n.asides), ...root.notes.values()].map(n => n.comment || "");
+  const linked = new Set(comments.flatMap(c => [...c.matchAll(NOTE_LINK)].map(m => m[2])));
+  for (const id of linked) if (!root.notes.has(id)) console.warn(`${file}: a link points to the note "${id}", which is not defined; shown as plain text`);
+  for (const id of root.notes.keys()) if (!linked.has(id)) console.warn(`${file}: the note "${id}" is never linked to from a comment`);
   return root;
 }
 

@@ -173,6 +173,38 @@ makes it.
 Who "me" is is set by the file's `@side` (section 4b): `@side black` makes Black green
 and White red, `@side white` the other way round.
 
+### `@note`: footnote boards, opened from a link
+
+A link in a comment can open a board in the same window as `[%open]`, without adding
+a board to the tree: for side ideas, traps or "what if" positions that would clutter
+the tree as `~` boards. In the comment, write a link whose target is `#` and an id:
+
+```text
+1. d4 d5 2. Bf4 c5 {Black often goes for **…Qb6** next, see [the b2 trick](#qb6).}
+```
+
+and define the board on its own line, anywhere in the file (by convention at the bottom):
+
+```text
+@note qb6 1. d4 d5 2. Bf4 c5 3. c3 Nc6 4. e3 Qb6 {Black hits **b2**. [%cal Rb6b2]}
+@note qb6b @fen r3kb1r/pp2pppp/1qn2n2/3p1b2/2pP1B2/2P1PN2/PPQ2PPP/RN2KB1R {Same idea from a FEN.}
+```
+
+- `@note <id>`, then the position written exactly like a normal line (all the moves from
+  the start, or `@fen` and optional moves), then an optional `{comment}` with the usual
+  marks, bold, `<br>` and links.
+- The id: lowercase letters, digits and `-`, once per file.
+- The link is dotted, with a small ⤢; a click opens the board larger, with its last move,
+  its marks and its comment (click outside, the cross or Esc to close). The label can be
+  bold: `[**…Qb6**](#qb6)`.
+- It works in any comment: a board's, a side board's, an `[%open]` window's or another
+  note's (the window then shows the new board).
+- A note is not part of the tree: no board, no branch, the arrow keys skip it, and it is
+  not on the variations list or the preview. It is drawn from the file's `@side`.
+- Mistakes never break the page; they are reported in the browser console. A link to an
+  unknown id shows as plain text. A note with illegal moves, or a second note with the
+  same id, is skipped. A note no link points to is only warned about.
+
 ## 4b. Board orientation: `@side`
 
 ```text

@@ -1,6 +1,6 @@
 // ocr.html: a screenshot in, a FEN out. Everything happens in the browser.
-import { board } from "./board.js?v=62";
-import { saveCard } from "./export.js?v=2";
+import { board } from "./board.js?v=63";
+import { saveCard } from "./export.js?v=3";
 import { locateBoard } from "./board-finder.js";
 import { sliceBoard, classify, loadModel, guessFlipped, fenPlacement } from "./fen-ocr.js";
 

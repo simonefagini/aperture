@@ -22,6 +22,11 @@ contexts:
       captures:
         1: keyword.control.aperture
         2: string.unquoted.fen.aperture
+    # "@note <id> ...": a footnote board, opened by a [text](#id) link
+    - match: '^\s*(@note)\s+([a-z0-9-]+)'
+      captures:
+        1: keyword.control.aperture
+        2: entity.name.label.note.aperture
     - match: '@(?:preview|empty|side)\b'
       scope: keyword.control.aperture
     # { a comment, that can run over several lines }
@@ -54,6 +59,11 @@ contexts:
         1: punctuation.section.mark.begin.aperture
         2: keyword.other.mark.aperture
         3: punctuation.section.mark.end.aperture
+    # [text](#id): a link to a note
+    - match: '(\[)([^\]%][^\]]*)(\])(\()(#[a-z0-9-]*)(\))'
+      captures:
+        2: markup.underline.link.text.aperture
+        5: entity.name.label.note.aperture
     # [text](url)
     - match: '(\[)([^\]%][^\]]*)(\])(\()([^)\s]+)(\))'
       captures:

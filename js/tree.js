@@ -1,4 +1,4 @@
-import { parse, board, showError } from "./board.js?v=62";
+import { parse, board, showError } from "./board.js?v=63";
 
 // last move with its number, e.g. "2.Bf4" or "1...d5"
 function label(moves, glyph = "") {
@@ -35,12 +35,14 @@ function expandButton(node, flipped) {
   return b;
 }
 
+// The window shows one board: a note opened from inside it replaces its content (there is no going back)
 function openLarger(node, flipped) {
+  const open = document.querySelector("dialog.larger[open] > div");
+  if (open) { open.replaceChildren(...largerContent(node, flipped)); open.parentElement.scrollTop = 0; return; }
   const dlg = document.createElement("dialog");
   dlg.className = "larger";
   const box = document.createElement("div");
-  box.appendChild(makeFigure(node, flipped));
-  if (node.comment) box.appendChild(note(node.comment, "below"));
+  box.append(...largerContent(node, flipped));
   const close = document.createElement("button");
   close.type = "button";
   close.className = "expand close";
@@ -54,14 +56,32 @@ function openLarger(node, flipped) {
   dlg.showModal();
 }
 
+function largerContent(node, flipped) {
+  const fig = makeFigure(node, flipped);
+  return node.comment ? [fig, note(node.comment, "below")] : [fig];
+}
+
+// the footnote boards of the file ("@note"), for the [text](#id) links in the comments
+let NOTES = new Map(), FLIPPED = false;
+
 function note(text, side) {
   const p = document.createElement("p");
   p.className = `note ${side}`;
-  // tiny markdown, built with DOM nodes (never innerHTML): **bold**, *italic*, [text](url), <br>
+  // tiny markdown, built with DOM nodes (never innerHTML): **bold**, *italic*, [text](url), [text](#note), <br>
   const add = (parent, str) => {
     for (const m of str.matchAll(/(<br\s*\/?>)|\[([^\]]+)\]\(([^)\s]+)\)|\*\*(.+?)\*\*|\*(.+?)\*|([^*<\[]+|[*<\[])/gi)) {
       const [whole, br, label, url, bold, ital, plain] = m;
       if (br) parent.appendChild(document.createElement("br"));
+      else if (label !== undefined && url.startsWith("#")) {   // [text](#id): opens the note "id" in the window
+        const target = NOTES.get(url.slice(1));
+        if (!target) { add(parent, label); continue; }        // unknown id (warned about by the parser): plain text
+        const a = parent.appendChild(document.createElement("a"));
+        a.className = "notelink";
+        a.href = url;
+        a.title = "open the board";
+        a.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); openLarger(target, FLIPPED); });
+        add(a, label);
+      }
       else if (label !== undefined) {
         const external = /^https?:\/\//i.test(url);
         if (!external && /^[a-z][a-z0-9+.-]*:/i.test(url)) { parent.appendChild(document.createTextNode(whole)); continue; }   // javascript: and friends stay text
@@ -269,7 +289,8 @@ function enableKeys() {
 }
 
 async function main() {
-  const root = parse(await (await fetch(document.body.dataset.file)).text());
+  const root = parse(await (await fetch(document.body.dataset.file)).text(), document.body.dataset.file.replace(/^(\.\.\/)+/, ""));
+  NOTES = root.notes; FLIPPED = root.side === "black";
   document.getElementById("tree").appendChild(row(root.children, root.side === "black"));   // "@side black" draws every board from Black's side
   fitNotes();
   const centreFirst = () => {   // start with the first board in the middle of the screen
