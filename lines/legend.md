@@ -194,7 +194,7 @@ and define the board on its own line, anywhere in the file (by convention at the
   the start, or `@fen` and optional moves), then an optional `{comment}` with the usual
   marks, bold, `<br>` and links.
 - The id: lowercase letters, digits and `-`, once per file.
-- The link is dotted, with a small ⤢; a click opens the board larger, with its last move,
+- The link is dotted, with a ⤢ arrow after it; a click opens the board larger, with its last move,
   its marks and its comment (click outside, the cross or Esc to close). The label can be
   bold: `[**…Qb6**](#qb6)`.
 - It works in any comment: a board's, a side board's, an `[%open]` window's or another

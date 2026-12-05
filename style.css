@@ -133,7 +133,9 @@ figure:hover .layer, body.marks .layer { opacity: 1; }
 .note a:hover { color: var(--hover-color); }
 /* [text](#id): a link to a footnote board ("@note"), dotted and with a small arrow, unlike a web link */
 .note a.notelink { text-decoration-style: dotted; text-decoration-thickness: 1.5px; cursor: pointer; white-space: nowrap; }   /* the arrow never goes to a line of its own */
-.note a.notelink::after { content: "⤢"; display: inline-block; margin-left: .12em; font-size: .8em; text-decoration: none; }
+/* the arrow: the same icon as the "open larger" button, as tall as a capital letter, in the colour of the text */
+.note a.notelink::after { content: ""; display: inline-block; width: .95em; height: .95em; margin-left: .15em; vertical-align: -.12em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center / contain no-repeat; }
 
 #stepper { position: fixed; right: .75rem; bottom: .75rem; display: flex; flex-direction: column; z-index: 5; }
 #stepper button {
