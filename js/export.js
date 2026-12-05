@@ -1,4 +1,4 @@
-import { board } from "./board.js?v=64";
+import { board } from "./board.js?v=65";
 
 // A shareable card: the board (arrows and marks included), its move on top, the FEN's piece placement at the bottom,
 // saved as a PNG. The board is drawn from the same SVG as on the pages; the pieces are inlined, since an SVG that is

@@ -178,9 +178,12 @@ body.study .layer, body.study figure:hover .layer { opacity: 0; }
 
 /* the "@empty" board at the end of a line: faded, like the placeholders on the home page */
 figure.empty { opacity: .4; pointer-events: none; }
-/* the "@gap" slot between a board and its parent: a board's place, with three grey dots in the middle */
-figure.gap { pointer-events: none; }
-figure.gap circle { fill: var(--muted); }
+/* "@gap": boards left out. The board gets more room above it, and a chain of grey dots runs from behind its parent's
+   move (on a plate of the page colour) to behind its top edge */
+.block > .main.gapped { margin-top: 1.75rem; }
+.gapchain { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.gapchain span { position: absolute; width: .8rem; height: .8rem; margin: -.4rem 0 0 -.4rem; border-radius: 50%; background: var(--muted); opacity: .55; }
+figure.gap-parent > figcaption { width: fit-content; margin-inline: auto; padding: 0 .45rem; background: var(--body-bg); }
 /* study mode: no coordinates either */
 body.study .coord { display: none; }
 

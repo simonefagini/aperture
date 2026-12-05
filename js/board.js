@@ -163,13 +163,9 @@ export function parse(text, file = "the line file") {
     if (isPreview) { root.preview = { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, arrows, rings }; return; }
     if (isAside) {
       if (!lastNode) throw new Error(`line ${lineNo}: a "~" line needs a board above it`);
-      if (gap) {   // a side board's parent is the board it hangs on: the gap needs a line that goes on from it, two moves or more
-        const goesOn = !fromFen && lastNode.moves.every((m, i) => moves[i] === m);
-        if (!goesOn) { gapWarn(lineNo, "on a side board needs a line that goes on from the board it hangs on"); gap = false; }
-        else if (moves.length - lastNode.moves.length === 1) { gapWarn(lineNo, "on a line one move after its parent leaves nothing out"); gap = false; }
-      }
+      if (gap) gapWarn(lineNo, "is for the boards of the tree, not for side boards");
       gapAbove = null;
-      lastNode.asides.push({ moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, open, arrows, rings, side: asideSide, gap });
+      lastNode.asides.push({ moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, open, arrows, rings, side: asideSide });
       return;
     }
     const key = moves.join(" ");

@@ -1,4 +1,4 @@
-import { parse, board } from "./board.js?v=64";
+import { parse, board } from "./board.js?v=65";
 
 // the variations of each opening: a name, the page with its tree and its line file. The little board is the "@preview"
 // of the line file, drawn from its "@side": the same board wherever that line is shown.
