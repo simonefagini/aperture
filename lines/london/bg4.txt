@@ -1,0 +1,6 @@
+# London System: Bg4 setups (…Bg4 pinning or hitting the f3 knight). Every line is one board: all the moves from the start, SAN.
+# See lines/legend.md for the syntax.
+@side white
+@preview 1. d4 d5 2. Bf4 Nf6 3. e3 Bg4
+
+1. d4 d5 2. Bf4 Nf6 3. e3 Bg4
