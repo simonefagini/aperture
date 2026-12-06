@@ -114,7 +114,7 @@ function block(node, side, flipped, branching) {
     fig.classList.add("stacked");
     for (let i = 0; i < 2; i++) fig.prepend(Object.assign(document.createElement("div"), { className: `deckcard d${i}` }));   // d0 is the nearest
   }
-  if (node.comment && !node.open) fig.appendChild(note(node.comment, side));
+  if (node.comment && !node.open) fig.appendChild(note(node.comment, node.place ?? side));   // [%left] / [%right] decide the side; otherwise it comes from the board's place in its row
   if (node.comment && node.open) fig.querySelector("figcaption").appendChild(expandButton(node, flipped));   // [%open]: the comment opens in a window
   main.appendChild(fig);
   for (const where of ["left", "right"]) {

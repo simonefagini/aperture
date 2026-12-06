@@ -21,7 +21,7 @@
 1. d4 d5 2. Bf4 Nf6 3. e3 Bg4 4. Be2 Bxe2 5. Qxe2
 1. d4 d5 2. Bf4 Nf6 3. e3 Bg4 4. Be2 Bxe2 5. Qxe2 e6
 1. d4 d5 2. Bf4 Nf6 3. e3 Bg4 4. Be2 Bxe2 5. Qxe2 e6 6. Qb5+ {[%cal Gb5b7, Gb5e8]}
-1. d4 d5 2. Bf4 Nf6 3. e3 Bg4 4. Be2 Bxe2 5. Qxe2 e6 6. Qb5+ Nbd7 {Qxb7 is possible, but after **…Rb8** Black gets active play; **Nd2** or **Nf3** is calmer.[%cal Gb5b7, Gb1d2L, Gg1f3L]}
+1. d4 d5 2. Bf4 Nf6 3. e3 Bg4 4. Be2 Bxe2 5. Qxe2 e6 6. Qb5+ Nbd7 {Qxb7 is possible, but after **…Rb8** Black gets active play; **Nd2** or **Nf3** is calmer.[%left][%cal Gb5b7, Gb1d2L, Gg1f3L]}
 @empty
 
 

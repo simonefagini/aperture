@@ -35,7 +35,8 @@ function isKnightMove(a, b) {
 function marksIn(comment, lineNo) {
   const arrows = [], rings = [], sqr = { checks: [] };
   let open = false;   // [%open]: in the tree the comment is replaced by a tiny board that opens the board and the comment larger
-  const text = comment.replace(/\[%open\]/g, () => { open = true; return ""; }).replace(/\[%(cal|csl|sqr)\s+([^\]]*)\]/g, (_, kind, list) => {
+  let place = null;   // [%left] / [%right]: the side of the board the comment stands on in the tree, instead of the one its place in the row gives it
+  const text = comment.replace(/\[%open\]/g, () => { open = true; return ""; }).replace(/\[%(left|right)\]/g, (_, w) => { place = w; return ""; }).replace(/\[%(cal|csl|sqr)\s+([^\]]*)\]/g, (_, kind, list) => {
     for (const item of list.split(/[\s,]+/).filter(Boolean)) {
       const ok = kind === "cal" ? /^[GRYB][a-h][1-8][a-h][1-8][Ll]?A?$/ : kind === "csl" ? /^[GRYB][a-h][1-8]$/ : /^[SER][a-h][1-8]$/;
       if (!ok.test(item)) throw fail(`line ${lineNo}: "${item}" is not a valid ${kind} mark`, item);
@@ -48,7 +49,7 @@ function marksIn(comment, lineNo) {
     }
     return "";
   }).replace(/\s+/g, " ").trim();
-  return { note: text, arrows, rings, sqr, open };
+  return { note: text, arrows, rings, sqr, open, place };
 }
 
 // the file as logical lines [first line number, text]: a { comment } may run over several lines,
@@ -155,7 +156,7 @@ export function parse(text, file = "the line file") {
       if (noteId) throw new Error(`line ${lineNo}: the note "${noteId}" has no position`);
       return;
     }
-    const { note, arrows, rings, sqr, open } = marksIn(comment, lineNo);
+    const { note, arrows, rings, sqr, open, place } = marksIn(comment, lineNo);
     const from = sqr.from ?? last?.from, to = sqr.to ?? last?.to;
     if (last?.san.endsWith("+")) sqr.checks.push(kingSquare(game));   // check: the king in check gets a red square
     const mated = last?.san.endsWith("#") ? kingSquare(game) : undefined;   // checkmate: that king is laid upside down
@@ -174,6 +175,7 @@ export function parse(text, file = "the line file") {
       const same = byKey.get(key);
       if (note) same.comment = note;
       if (open) same.open = true;
+      if (place) same.place = place;
       if (glyph) same.glyph = glyph;
       if (mated) same.mated = mated;
       same.checks.push(...sqr.checks);
@@ -186,7 +188,7 @@ export function parse(text, file = "the line file") {
       lastNode = same;
       return;
     }
-    const node = { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, open, arrows, rings, asides: [], children: [], more, gap };
+    const node = { moves, glyph, mated, checks: sqr.checks, fen: game.fen(), from, to, comment: note, open, place, arrows, rings, asides: [], children: [], more, gap };
     if (gap) node.gapLine = lineNo;   // for the warning, if its parent turns out to be too close
     gapAbove = null;
     byKey.set(key, node);

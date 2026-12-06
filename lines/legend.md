@@ -158,6 +158,13 @@ CIRCLES  [%csl Gd4,Rf5]            one circle per item: colour + square
 - An arrow from a square to the same square is drawn as a circle.
 - An `A` at the end of an arrow makes it fainter (30% opaque instead of 72%): `[%cal Rg4d1A]`. With a knight's L it goes last: `Gg1f3LA`.
 
+### `[%left]` / `[%right]`: the side of a comment
+
+In the tree a comment stands on the left of its board when the board is the first of several replies, on the right
+when it is the last, and a lone reply keeps the side of its branch. Put `[%left]` or `[%right]` in the comment to
+choose the side for that one board; nothing else moves, and without it the usual rule applies. It does not change the
+side of the replies below it.
+
 ### `[%open]`: the comment opens in a window
 
 ```text
