@@ -13,6 +13,7 @@
 1. d4 d5 2. Bf4 {**Bf4 before e3.**<br>Often called the *Accelerated London*; the main London move order since the 2010s.<br>The bishop comes out first and the g1 knight stays flexible: **Nd2**, **Nf3**, or **Nc3** for the Jobava London, depending on Black's setup. There's also no knight on **f3** for **…Bg4** to pin.}
 ~ 1. d4 d5 2. Nf3 {**Nf3** keeps the dark-squared bishop uncommitted, so White can still choose **c4**, **e3**, **Bg5** or **Bf4** depending on Black's setup. It was the original setup of the London System, named after London 1922.}
 1. d4 d5 2. Bf4 Nf6 {With **Bf4**, White commits to the London setup: it is Black who decides which variation the game goes into.}
+~ 1. d4 d5 2. Bf4 Nc6 3. e3 f6 4. Bd3 e5? 5. Qh5+ g6 6. Bxg6+ {[]}
 1. d4 d5 2. Bf4 Nf6 3. e3
 1. d4 d5 2. Bf4 Nf6 3. e3 e6
 1. d4 d5 2. Bf4 Nf6 3. e3 e6 4. c3
