@@ -4,8 +4,6 @@
 @side white
 @preview 1. d4 d5 2. Bf4 c5
 
-1. d4
-1. d4 d5
 1. d4 d5 2. Bf4
 1. d4 d5 2. Bf4 c5 {[%cal Rc5d4]}
 ~~ 1. d4 d5 2. Bf4 c5 3. c3 Nc6 4. e3 Qb6 {After **3.c3 Nc6 4.e3 Qb6** (or **3.e3** and **4.c3**), White can be in some trouble: the **b2** pawn is under pressure.<br>**3.Nc3**, on the other hand, is good for White, as it discourages [**…Qb6**](#qb6). [%cal Rb6b2, Yd1b3, Yc5c4]}

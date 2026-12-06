@@ -6,8 +6,9 @@
 1. d4 d5 2. Bf4
 
 
+
 1. d4 d5 2. Bf4 Nf6
-1. d4 d5 2. Bf4 Nf6 3. e3 
+1. d4 d5 2. Bf4 Nf6 3. e3
 1. d4 d5 2. Bf4 Nf6 3. e3 Bg4 {[Schlechter Variation](https://www.chess.com/openings/Queens-Pawn-Opening-Accelerated-London-Schlechter-Variation).[%cal Bf6g4L, Rg4d1]}
 1. d4 d5 2. Bf4 Nf6 3. e3 Bg4 4. Nf3 {[%cal Gb1d2L, Gh2h3A]}
 @empty
@@ -42,6 +43,10 @@
 
 
 1. d4 d5 2. Bf4 Bg4
+1. d4 d5 2. Bf4 Bg4 3. c3
+1. d4 d5 2. Bf4 Bg4 3. c3 Nf6
+1. d4 d5 2. Bf4 Bg4 3. c3 Nf6 4. Nd2
+1. d4 d5 2. Bf4 Bg4 3. c3 Nf6 4. Nd2 e6
 1. d4 d5 2. Bf4 Bg4 3. c3 Nf6 4. Nd2 e6 5. Ngf3
 1. d4 d5 2. Bf4 Bg4 3. c3 Nf6 4. Nd2 e6 5. Ngf3 Nbd7
 1. d4 d5 2. Bf4 Bg4 3. c3 Nf6 4. Nd2 e6 5. Ngf3 Nbd7 6. h3 {[%cal Rh3g4]}
