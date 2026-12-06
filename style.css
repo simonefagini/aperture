@@ -262,3 +262,9 @@ svg.lines { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: no
 svg.lines path { fill: none; stroke: #b9b4a8; stroke-width: 3; stroke-linecap: round; }
 :root[data-theme="dark"] svg.lines path { stroke: #5a5a5a; }
 body[data-bare] #tree figcaption { display: none; }   /* the test tree: no move under the board */
+/* the bare tree: a "@gap" is a deck of cards under the board (two faint, slightly crooked boards behind it) */
+figure.stacked { isolation: isolate; }
+figure.stacked > svg { background: var(--body-bg); }
+figure.stacked > .card { position: absolute; inset: 0; z-index: -1; border: 1px solid var(--muted); border-radius: 2px; background: var(--body-bg); opacity: .8; pointer-events: none; }
+figure.stacked > .card:nth-child(1) { transform: translate(-.6rem, 1.2rem) rotate(-3deg); }
+figure.stacked > .card:nth-child(2) { transform: translate(.5rem, .65rem) rotate(2deg); }

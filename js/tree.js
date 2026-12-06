@@ -135,8 +135,13 @@ function block(node, side, flipped, branching) {
   div.className = branching ? "block branching" : "block";
   const main = document.createElement("div");
   main.className = "main";
-  if (node.gap) main.classList.add("gapped");   // "@gap": more room above, and the chain of dots (drawChains)
+  const bare = "bare" in document.body.dataset;
+  if (node.gap && !bare) main.classList.add("gapped");   // "@gap": more room above, and the chain of dots (drawChains)
   const fig = makeFigure(node, flipped);
+  if (node.gap && bare) {   // the bare tree: no dots, but two cards peeking out from under the board, as if more boards lay behind it
+    fig.classList.add("stacked");
+    for (let i = 0; i < 2; i++) fig.prepend(Object.assign(document.createElement("div"), { className: "card" }));
+  }
   if (node.comment && !node.open) fig.appendChild(note(node.comment, side));
   if (node.comment && node.open) fig.querySelector("figcaption").appendChild(expandButton(node, flipped));   // [%open]: the comment opens in a window
   main.appendChild(fig);
@@ -357,11 +362,11 @@ function enableKeys() {
 }
 
 async function main() {
-  // "data-files" (several files, space separated) merges them in one tree; "data-bare" leaves out comments and side boards, and stops each branch at a "@gap"
+  // "data-files" (several files, space separated) merges them in one tree; "data-bare" leaves out comments and side boards, and shows a "@gap" as a small deck of cards under the board
   const files = (document.body.dataset.files || document.body.dataset.file).split(/\s+/);
   const text = (await Promise.all(files.map(async f => (await fetch(f)).text()))).join("\n");
   const root = parse(text, files[0].replace(/^(\.\.\/)+/, ""));
-  if ("bare" in document.body.dataset) (function strip(n) { n.comment = ""; n.asides = []; n.children = n.children.filter(c => !c.gap); n.children.forEach(strip); })(root);   // a branch stops where boards are left out ("@gap")
+  if ("bare" in document.body.dataset) (function strip(n) { n.comment = ""; n.asides = []; n.children.forEach(strip); })(root);
   NOTES = root.notes; FLIPPED = root.side === "black";
   document.getElementById("tree").appendChild(row(root.children, root.side === "black"));   // "@side black" draws every board from Black's side
   const zoom = parseFloat(document.body.dataset.zoom);   // "data-zoom": the tree starts smaller, to see its shape
