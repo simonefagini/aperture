@@ -22,7 +22,7 @@ function makeFigure(node, flipped) {
   return fig;
 }
 
-// "@gap": boards are left out between a board and its parent. The board gets two grey cards peeking out up and to the right behind
+// "@gap": boards are left out between a board and its parent. The board gets three grey cards peeking out up and to the right behind
 // it, like a small deck, to say that more boards lie behind it. The cards are not boards: no marks, no click, no key stop.
 // A line marked [%open] has no comment text in the tree: next to its caption there is a little button, and a click opens
 // the board with its comment larger, in a window (click outside it, the cross or Esc to close). A side board ("~") marked
@@ -112,7 +112,7 @@ function block(node, side, flipped, branching) {
   const fig = makeFigure(node, flipped);
   if (node.gap) {   // "@gap": two cards peeking out from under the board, as if more boards lay behind it
     fig.classList.add("stacked");
-    for (let i = 0; i < 2; i++) fig.prepend(Object.assign(document.createElement("div"), { className: `deckcard d${i}` }));   // d0 is the nearest
+    for (let i = 0; i < 3; i++) fig.prepend(Object.assign(document.createElement("div"), { className: `deckcard d${i}` }));   // d0 is the nearest
   }
   if (node.comment && !node.open) fig.appendChild(note(node.comment, side));
   if (node.comment && node.open) fig.querySelector("figcaption").appendChild(expandButton(node, flipped));   // [%open]: the comment opens in a window
