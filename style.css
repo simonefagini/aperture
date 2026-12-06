@@ -179,12 +179,6 @@ body.study .layer, body.study figure:hover .layer { opacity: 0; }
 
 /* the "@empty" board at the end of a line: faded, like the placeholders on the home page */
 figure.empty { opacity: .4; pointer-events: none; }
-/* "@gap": boards left out. The board gets more room above it, and a chain of grey dots runs from behind its parent's
-   move (on a plate of the page colour) to behind its top edge */
-.block > .main.gapped { margin-top: 1.75rem; }
-.gapchain { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
-.gapchain span { position: absolute; width: .8rem; height: .8rem; margin: -.4rem 0 0 -.4rem; border-radius: 50%; background: var(--muted); opacity: .55; }
-figure.gap-parent > figcaption { width: fit-content; margin-inline: auto; padding: 0 .45rem; background: var(--body-bg); }
 /* study mode: no coordinates either */
 body.study .coord { display: none; }
 
@@ -262,9 +256,10 @@ svg.lines { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: no
 svg.lines path { fill: none; stroke: #b9b4a8; stroke-width: 3; stroke-linecap: round; }
 :root[data-theme="dark"] svg.lines path { stroke: #5a5a5a; }
 body[data-bare] #tree figcaption { display: none; }   /* the test tree: no move under the board */
-/* the bare tree: a "@gap" is a deck of cards under the board (two faint, slightly crooked boards behind it) */
+/* a "@gap" is a deck of cards under the board (two faint, slightly crooked boards behind it) */
 figure.stacked { isolation: isolate; }
 figure.stacked > svg { background: var(--body-bg); }
-figure.stacked > .card { position: absolute; inset: 0; z-index: -1; border: 1px solid var(--muted); border-radius: 2px; background: var(--body-bg); opacity: .8; pointer-events: none; }
-figure.stacked > .card:nth-child(1) { transform: translate(-.6rem, 1.2rem) rotate(-3deg); }
-figure.stacked > .card:nth-child(2) { transform: translate(.5rem, .65rem) rotate(2deg); }
+figure.stacked > .deckcard { position: absolute; inset: 0 0 auto 0; aspect-ratio: 9.1 / 8.6; z-index: -1; border: 1px solid var(--muted); border-radius: 2px; background: color-mix(in srgb, var(--muted) 14%, var(--body-bg)); opacity: .9; pointer-events: none; }
+figure.stacked > .deckcard:nth-child(1) { transform: translate(-.4rem, .95rem) rotate(-2deg); }
+figure.stacked > .deckcard:nth-child(2) { transform: translate(.35rem, .5rem) rotate(1.5deg); }
+figure.stacked > figcaption { margin-top: 1.1rem; }   /* the caption sits under the deck */

@@ -22,34 +22,8 @@ function makeFigure(node, flipped) {
   return fig;
 }
 
-// "@gap": boards are left out between a board and its parent. The board gets a little more room above it, and a chain of
-// four grey dots runs from behind the parent's move (its caption, on a plate of the page colour) to behind the top edge
-// of this board, as if the line went on underneath. The dots are not a board: no marks, no click, no key stop.
-// They depend on where both boards land, so they are drawn after the layout (and again whenever it changes).
-function drawChains(tree) {
-  tree.querySelectorAll(".gapchain").forEach(e => e.remove());
-  for (const child of tree.querySelectorAll(".main.gapped")) {
-    const parentMain = child.parentElement.parentElement.parentElement.querySelector(":scope > .main");   // .main < .block < .kids < .block
-    const parentFig = parentMain.querySelector(":scope > figure");
-    const cap = parentFig.querySelector(":scope > figcaption").getBoundingClientRect();
-    const below = child.querySelector(":scope > figure > svg").getBoundingClientRect();
-    const origin = parentMain.getBoundingClientRect();
-    // straight down over this board: from the height of the parent's move (behind it, when the board is under its
-    // parent; beside it, when the board is one of several replies) to behind the top edge of this board
-    const x = below.left + below.width / 2, y1 = cap.top + cap.height / 2, y2 = below.top;
-    const chain = document.createElement("div");
-    chain.className = "gapchain";
-    chain.setAttribute("aria-hidden", "true");
-    for (let i = 0; i <= 3; i++) {
-      const dot = chain.appendChild(document.createElement("span"));
-      dot.style.left = `${x - origin.left}px`;
-      dot.style.top = `${y1 + (y2 - y1) * i / 3 - origin.top}px`;
-    }
-    parentFig.classList.add("gap-parent");   // its caption gets the plate the first dot hides behind
-    parentMain.prepend(chain);                // first in the board above: both boards and the move are drawn over it
-  }
-}
-
+// "@gap": boards are left out between a board and its parent. The board gets two faint, slightly crooked cards behind
+// it, like a small deck, to say that more boards lie behind it. The cards are not boards: no marks, no click, no key stop.
 // A line marked [%open] has no comment text in the tree: next to its caption there is a little button, and a click opens
 // the board with its comment larger, in a window (click outside it, the cross or Esc to close). A side board ("~") marked
 // [%open] is drawn tiny, beside the board it hangs on, with its caption and the button next to it.
@@ -135,12 +109,10 @@ function block(node, side, flipped, branching) {
   div.className = branching ? "block branching" : "block";
   const main = document.createElement("div");
   main.className = "main";
-  const bare = "bare" in document.body.dataset;
-  if (node.gap && !bare) main.classList.add("gapped");   // "@gap": more room above, and the chain of dots (drawChains)
   const fig = makeFigure(node, flipped);
-  if (node.gap && bare) {   // the bare tree: no dots, but two cards peeking out from under the board, as if more boards lay behind it
+  if (node.gap) {   // "@gap": two cards peeking out from under the board, as if more boards lay behind it
     fig.classList.add("stacked");
-    for (let i = 0; i < 2; i++) fig.prepend(Object.assign(document.createElement("div"), { className: "card" }));
+    for (let i = 0; i < 2; i++) fig.prepend(Object.assign(document.createElement("div"), { className: "deckcard" }));
   }
   if (node.comment && !node.open) fig.appendChild(note(node.comment, side));
   if (node.comment && node.open) fig.querySelector("figcaption").appendChild(expandButton(node, flipped));   // [%open]: the comment opens in a window
@@ -269,7 +241,6 @@ function fitNotes() {
   }
   kids.style.paddingLeft = `${wantLeft - (centre - box.left)}px`;
   kids.style.paddingRight = `${wantRight - (box.right - centre)}px`;
-  drawChains(tree);
 }
 
 // Keys on the opening page: Down / Right go to the next board, Up / Left to the previous one, in the
@@ -335,7 +306,6 @@ function enableKeys() {
   function setStudy(on) {
     document.body.classList.toggle("study", on);
     document.body.classList.toggle("marks", !on);   // marks: the hover layers always on
-    drawChains(document.getElementById("tree"));    // comments come and go under the boards on phones: the "@gap" chains move
     study.setAttribute("aria-pressed", on);
     study.setAttribute("aria-label", on ? "leave study mode" : "study mode");
     try { localStorage.setItem("aperture-study", on ? "1" : "0"); } catch (e) {}
@@ -362,11 +332,11 @@ function enableKeys() {
 }
 
 async function main() {
-  // "data-files" (several files, space separated) merges them in one tree; "data-bare" leaves out comments and side boards, and shows a "@gap" as a small deck of cards under the board
+  // "data-files" (several files, space separated) merges them in one tree; "data-bare" leaves out comments and side boards, and stops each branch at a "@gap"
   const files = (document.body.dataset.files || document.body.dataset.file).split(/\s+/);
   const text = (await Promise.all(files.map(async f => (await fetch(f)).text()))).join("\n");
   const root = parse(text, files[0].replace(/^(\.\.\/)+/, ""));
-  if ("bare" in document.body.dataset) (function strip(n) { n.comment = ""; n.asides = []; n.children.forEach(strip); })(root);
+  if ("bare" in document.body.dataset) (function strip(n) { n.comment = ""; n.asides = []; n.children = n.children.filter(c => !c.gap); n.children.forEach(strip); })(root);   // a branch stops where boards are left out ("@gap")
   NOTES = root.notes; FLIPPED = root.side === "black";
   document.getElementById("tree").appendChild(row(root.children, root.side === "black"));   // "@side black" draws every board from Black's side
   const zoom = parseFloat(document.body.dataset.zoom);   // "data-zoom": the tree starts smaller, to see its shape
