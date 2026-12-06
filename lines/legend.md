@@ -156,6 +156,7 @@ CIRCLES  [%csl Gd4,Rf5]            one circle per item: colour + square
 - Squares: file a-h + rank 1-8, lowercase, e.g. `e4`.
 - Items are separated by commas (spaces work too).
 - An arrow from a square to the same square is drawn as a circle.
+- An `A` at the end of an arrow makes it fainter (40% opaque instead of 72%): `[%cal Rg4d1A]`. With a knight's L it goes last: `Gg1f3LA`.
 
 ### `[%open]`: the comment opens in a window
 

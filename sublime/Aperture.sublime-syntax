@@ -81,13 +81,14 @@ contexts:
     - match: '\]'
       scope: punctuation.section.mark.end.aperture
       pop: true
-    # G/R/Y/B (the colour), then the square(s), then L or l for a bent knight arrow
-    - match: '\b([GRYB])([a-h][1-8])(?:([a-h][1-8])([Ll])?)?\b'
+    # G/R/Y/B (the colour), then the square(s), then L or l for a bent knight arrow, then A for a fainter arrow
+    - match: '\b([GRYB])([a-h][1-8])(?:([a-h][1-8])([Ll])?(A)?)?\b'
       captures:
         1: constant.language.colour.aperture
         2: constant.numeric.square.aperture
         3: constant.numeric.square.aperture
         4: keyword.operator.elbow.aperture
+        5: keyword.operator.fade.aperture
     # S (start) / E (end) of a last move
     - match: '\b([SE])([a-h][1-8])\b'
       captures:

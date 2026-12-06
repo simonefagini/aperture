@@ -9,6 +9,7 @@ const MARK_COLORS = { G: "#15781b", R: "#d03a3a", Y: "#e68f00", B: "#1d56c0" };
 const EMPTY_FEN = "8/8/8/8/8/8/8/8 w - - 0 1";
 // an error that knows the offending token (and which occurrence of it), so the page can point at it
 const fail = (message, token, occurrence = 0) => Object.assign(new Error(message), { token, occurrence });
+const FADED_ARROW = 0.4;   // the opacity of an arrow marked "A" at the end ([%cal Rg4d1A]); the others are drawn at 0.72
 const ARROW_START = 0.35;   // how far from the centre of its square an arrow starts (0 = the centre, 0.5 = the edge); the tip is on the centre of the target
 const GLYPHS = ["!", "?", "!!", "??", "!?", "?!", "$7"];   // as in PGN: good, mistake, brilliant, blunder, interesting, dubious, and $7 = forced move (NAG 7)
 // badges on the board, in the top right corner of the square the move went to (Lichess / chess.com style)
@@ -36,9 +37,9 @@ function marksIn(comment, lineNo) {
   let open = false;   // [%open]: in the tree the comment is replaced by a tiny board that opens the board and the comment larger
   const text = comment.replace(/\[%open\]/g, () => { open = true; return ""; }).replace(/\[%(cal|csl|sqr)\s+([^\]]*)\]/g, (_, kind, list) => {
     for (const item of list.split(/[\s,]+/).filter(Boolean)) {
-      const ok = kind === "cal" ? /^[GRYB][a-h][1-8][a-h][1-8][Ll]?$/ : kind === "csl" ? /^[GRYB][a-h][1-8]$/ : /^[SER][a-h][1-8]$/;
+      const ok = kind === "cal" ? /^[GRYB][a-h][1-8][a-h][1-8][Ll]?A?$/ : kind === "csl" ? /^[GRYB][a-h][1-8]$/ : /^[SER][a-h][1-8]$/;
       if (!ok.test(item)) throw fail(`line ${lineNo}: "${item}" is not a valid ${kind} mark`, item);
-      if (kind === "cal" && item.length === 6 && !isKnightMove(item.slice(1, 3), item.slice(3, 5)))
+      if (kind === "cal" && /[Ll]/.test(item[5] ?? "") && !isKnightMove(item.slice(1, 3), item.slice(3, 5)))
         throw fail(`line ${lineNo}: "${item}": an L-shaped arrow (L or l at the end) only works for a knight move`, item);
       if (kind === "sqr" && item[0] === "R") sqr.checks.push(item.slice(1));       // [%sqr Rg8]: a red square, for a check
       else if (kind === "sqr") sqr[item[0] === "S" ? "from" : "to"] = item.slice(1);   // [%sqr Sb1,Eb2]: the last-move squares, start and end
@@ -251,7 +252,7 @@ function tints(parent, node, flipped) {
 
 // an arrow from one square to another: Lichess-like: thick shaft, short head, transparent.
 // elbow "L": a knight's arrow bent in an L, the long leg first; "l": the short leg first
-function arrow(parent, color, from, to, flipped, elbow) {
+function arrow(parent, color, from, to, flipped, elbow, faded) {
   const [x0, y0] = center(from, flipped), [x1, y1] = center(to, flipped);
   // the corner of the L (none for a straight arrow)
   let corner = null;
@@ -267,7 +268,7 @@ function arrow(parent, color, from, to, flipped, elbow) {
   const [fx, fy] = corner ?? [x1, y1], L1 = Math.hypot(fx - x0, fy - y0), sx = x0 + (fx - x0) / L1 * ARROW_START, sy = y0 + (fy - y0) / L1 * ARROW_START;   // the start, ARROW_START from the centre of its square
   const end = `${bx + ux * 0.05},${by + uy * 0.05}`;   // the shaft ends just inside the head
   const path = corner ? `M${sx},${sy} L${cx},${cy} L${end}` : `M${sx},${sy} L${end}`;   // an L has a sharp corner
-  const g = el("g", { opacity: 0.72 }, parent);             // one opacity for the whole arrow, so shaft and head do not double up
+  const g = el("g", { opacity: faded ? FADED_ARROW : 0.72 }, parent);             // one opacity for the whole arrow, so shaft and head do not double up
   el("path", { d: path, fill: "none", stroke: color, "stroke-width": 0.22, "stroke-linecap": "butt", "stroke-linejoin": "miter" }, g);
   el("polygon", { points: head, fill: color }, g);
 }
@@ -294,7 +295,7 @@ function marks(parent, node, flipped) {
     el("circle", { cx: x, cy: y, r: 0.42, fill: "none", stroke: MARK_COLORS[item[0]], "stroke-width": 0.092, opacity: 0.6 }, g);   // same colour and transparency as the arrows, no outline
   }
   if (badge) drawBadge(g, BADGES[node.glyph], node.to, flipped);
-  for (const item of node.arrows) arrow(g, MARK_COLORS[item[0]], item.slice(1, 3), item.slice(3, 5), flipped, item[5]);
+  for (const item of node.arrows) arrow(g, MARK_COLORS[item[0]], item.slice(1, 3), item.slice(3, 5), flipped, /[Ll]/.test(item[5] ?? "") ? item[5] : undefined, item.endsWith("A"));
 }
 
 export function board(node, flipped, coords = true) {
