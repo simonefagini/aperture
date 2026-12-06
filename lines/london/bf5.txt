@@ -17,7 +17,7 @@
 ~ 1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Bf5 6. Ngf3 Qb6 {Careful: **Qb3** doesn't really work here because of **…c4**. The suggested move is **Nh4**, hitting the bishop; after **…Bd7**, **Qb3** comes next. [%cal Rb6b2, Rf5c2, Bd1b3, Yc5c4, Gf3h4L][%open]}
 1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Bf5 6. Qb3 {Hits **b7**: the bishop has left **c8**. [%cal Gb3b7]}
 1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Bf5 6. Qb3 Qc8 {[%cal Bc8b7, Gb3b7]}
-~ 1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Qb6 6. Qb3 Bf5 7. dxc5 {If Black adds **…Bf5**, take on **c5**; **7…Qxc5? 8.Qxb7**.[%cal Gc5b6][%open]}
+~ 1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Qb6 6. Qb3 Bf5 7. dxc5 {If Black adds **…Bf5**, take on **c5**; **7…Qxc5? 8.Qxb7**. [%cal Gc5b6][%open]}
 1. d4 d5 2. Bf4 Nf6 3. e3 c5 4. c3 Nc6 5. Nd2 Bf5 6. Qb3 Qc8 7. Ngf3 e6 {**b7** defended; develop normally. [%cal Gf3h4L]}
 @empty
 
@@ -41,7 +41,7 @@
 1. d4 d5 2. Bf4 Bf5 3. e3
 1. d4 d5 2. Bf4 Bf5 3. e3 e6
 1. d4 d5 2. Bf4 Bf5 3. e3 e6 4. Bd3 {[%cal Gd3f5, Bd1d3]}
-~~ 1. d4 d5 2. Bf4 c6 3. e3 Bf5 4. c4 e6 5. Qb3 {When **…Bf5** comes before **...e6**, White should switch **c3** for **c4**. In the **improved Caro-Kann / Slav setup**, the bishop alread out leaves **b7** weak: **c4** and **Qb3** hit **b7** and **d5** together.[%cal Gb3b7, Gb3d5][%open]}
+~~ 1. d4 d5 2. Bf4 c6 3. e3 Bf5 4. c4 e6 5. Qb3 {When **…Bf5** comes before **…e6**, White should play **c4** instead of **c3**. In the **improved Caro-Kann / Slav setup**, the bishop is already out and leaves **b7** weak: **c4** and **Qb3** hit **d5** and **b7** together. [%cal Gb3b7, Gb3d5][%open]}
 1. d4 d5 2. Bf4 Bf5 3. e3 e6 4. Bd3 Bxd3
 1. d4 d5 2. Bf4 Bf5 3. e3 e6 4. Bd3 Bxd3 5. Qxd3 {Now the normal London setup: **Nf3**, **c3**, **Nbd2**. [%cal Gg1f3L, Gc2c3, Gb1d2L]}
 @gap
