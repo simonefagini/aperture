@@ -263,5 +263,4 @@ figure.stacked { isolation: isolate; }
 figure.stacked > svg { background: linear-gradient(var(--body-bg), var(--body-bg)) 50% 0 / 87.9% 93% no-repeat; }
 figure.stacked > .deckcard { position: absolute; inset: 0 6% auto 6%; aspect-ratio: 1; z-index: -1; box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--muted) 70%, var(--body-bg)); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--muted) 40%, var(--body-bg)) 0 1px, color-mix(in srgb, var(--muted) 14%, var(--body-bg)) 1px 3px); box-shadow: 0 0 0 2px var(--body-bg); pointer-events: none; }   /* a frame and the hatching of the dark squares: boards, not plain sheets */
 figure.stacked > .deckcard.d0 { transform: translateY(-.55rem) scaleX(.985); opacity: .6; }
-figure.stacked > .deckcard.d1 { transform: translateY(-1.1rem) scaleX(.97); opacity: .4; }
-figure.stacked > .deckcard.d2 { transform: translateY(-1.65rem) scaleX(.955); opacity: .2; }
+figure.stacked > .deckcard.d1 { transform: translateY(-1.1rem) scaleX(.97); opacity: .3; }
