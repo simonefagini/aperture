@@ -256,12 +256,11 @@ svg.lines { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: no
 svg.lines path { fill: none; stroke: #b9b4a8; stroke-width: 3; stroke-linecap: round; }
 :root[data-theme="dark"] svg.lines path { stroke: #5a5a5a; }
 body[data-bare] #tree figcaption { display: none; }   /* the test tree: no move under the board */
-/* a "@gap" is a deck of cards behind the board: three grey cards peeking out up and to the right, each set off from the
+/* a "@gap" is a deck of cards behind the board: two grey cards peeking out above it, each a little narrower than the one in front, each set off from the
    next by a thin line of the page colour. The board itself gets the page colour behind its 8x8 squares only (not the
    coordinates), so the cards do not show through it. */
 figure.stacked { isolation: isolate; }
 figure.stacked > svg { background: linear-gradient(var(--body-bg), var(--body-bg)) 50% 0 / 87.9% 93% no-repeat; }
 figure.stacked > .deckcard { position: absolute; inset: 0 6% auto 6%; aspect-ratio: 1; z-index: -1; border-radius: 3px; background: color-mix(in srgb, var(--muted) 45%, var(--body-bg)); box-shadow: 0 0 0 2px var(--body-bg); pointer-events: none; }
-figure.stacked > .deckcard.d0 { transform: translate(.28rem, -.28rem); }
-figure.stacked > .deckcard.d1 { transform: translate(.56rem, -.56rem); opacity: .8; }
-figure.stacked > .deckcard.d2 { transform: translate(.84rem, -.84rem); opacity: .6; }
+figure.stacked > .deckcard.d0 { transform: translateY(-.4rem) scaleX(.97); }
+figure.stacked > .deckcard.d1 { transform: translateY(-.8rem) scaleX(.94); opacity: .8; }
