@@ -326,7 +326,11 @@ function enableKeys() {
 }
 
 async function main() {
-  const root = parse(await (await fetch(document.body.dataset.file)).text(), document.body.dataset.file.replace(/^(\.\.\/)+/, ""));
+  // "data-files" (several files, space separated) merges them in one tree; "data-bare" leaves out comments and side boards
+  const files = (document.body.dataset.files || document.body.dataset.file).split(/\s+/);
+  const text = (await Promise.all(files.map(async f => (await fetch(f)).text()))).join("\n");
+  const root = parse(text, files[0].replace(/^(\.\.\/)+/, ""));
+  if ("bare" in document.body.dataset) (function strip(n) { n.comment = ""; n.asides = []; n.children.forEach(strip); })(root);
   NOTES = root.notes; FLIPPED = root.side === "black";
   document.getElementById("tree").appendChild(row(root.children, root.side === "black"));   // "@side black" draws every board from Black's side
   fitNotes();
