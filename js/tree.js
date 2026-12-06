@@ -357,11 +357,11 @@ function enableKeys() {
 }
 
 async function main() {
-  // "data-files" (several files, space separated) merges them in one tree; "data-bare" leaves out comments and side boards
+  // "data-files" (several files, space separated) merges them in one tree; "data-bare" leaves out comments and side boards, and stops each branch at a "@gap"
   const files = (document.body.dataset.files || document.body.dataset.file).split(/\s+/);
   const text = (await Promise.all(files.map(async f => (await fetch(f)).text()))).join("\n");
   const root = parse(text, files[0].replace(/^(\.\.\/)+/, ""));
-  if ("bare" in document.body.dataset) (function strip(n) { n.comment = ""; n.asides = []; n.children.forEach(strip); })(root);
+  if ("bare" in document.body.dataset) (function strip(n) { n.comment = ""; n.asides = []; n.children = n.children.filter(c => !c.gap); n.children.forEach(strip); })(root);   // a branch stops where boards are left out ("@gap")
   NOTES = root.notes; FLIPPED = root.side === "black";
   document.getElementById("tree").appendChild(row(root.children, root.side === "black"));   // "@side black" draws every board from Black's side
   const zoom = parseFloat(document.body.dataset.zoom);   // "data-zoom": the tree starts smaller, to see its shape
