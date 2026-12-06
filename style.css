@@ -179,12 +179,6 @@ body.study .layer, body.study figure:hover .layer { opacity: 0; }
 
 /* the "@empty" board at the end of a line: faded, like the placeholders on the home page */
 figure.empty { opacity: .4; pointer-events: none; }
-/* "@gap": boards left out. The board gets more room above it, and a chain of grey dots runs from behind its parent's
-   move (on a plate of the page colour) to behind its top edge */
-.block > .main.gapped { margin-top: 1.75rem; }
-.gapchain { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
-.gapchain span { position: absolute; width: .8rem; height: .8rem; margin: -.4rem 0 0 -.4rem; border-radius: 50%; background: var(--muted); opacity: .55; }
-figure.gap-parent > figcaption { width: fit-content; margin-inline: auto; padding: 0 .45rem; background: var(--body-bg); }
 /* study mode: no coordinates either */
 body.study .coord { display: none; }
 
@@ -204,7 +198,7 @@ body.study .coord { display: none; }
 .tester #debug .error { margin: 0; }
 .tester #debug .error .msg { margin-bottom: .6rem; }
 .tester #san { width: 100%; box-sizing: border-box; height: 3.2rem; padding: 0 .9rem; border: 1px solid var(--highlight-color); border-radius: .5rem; background: transparent; color: var(--text-color); font: 450 .95rem/1.4 ui-monospace, Menlo, Consolas, monospace; outline: none; }
-.tester #san::placeholder { color: var(--muted); opacity: .75; }   /* examples are grey; only what you type is in the text colour */
+.tester #san::placeholder { color: var(--muted); opacity: .8; }   /* examples are grey; only what you type is in the text colour */
 .tester #san:focus { border-color: var(--muted); }
 .tester .wrap { position: relative; }
 .tester .tools { position: absolute; top: 0; left: calc(100% - var(--b) * .0604 + .65rem);   /* the svg keeps .55 of 9.1 units empty on the right: start from the frame */ display: flex; flex-direction: column; }   /* little icons beside the top right of the board */
@@ -255,3 +249,18 @@ dialog.larger .note { max-width: var(--b); margin: .75rem auto 0; font-size: .95
 .aside.tiny svg { cursor: pointer; }
 .aside.tiny figcaption { font-size: 1rem; white-space: nowrap; margin-top: .2rem; }
 .expand.done, .tester .tools button.done, .ocr .tools button.done { color: #6fa83a; }   /* the card is on the clipboard */
+
+/* "data-lines": the grey line that follows the branches (drawLines in tree.js) */
+#tree > .kids { position: relative; isolation: isolate; }
+svg.lines { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
+svg.lines path { fill: none; stroke: #b9b4a8; stroke-width: 3; stroke-linecap: round; }
+:root[data-theme="dark"] svg.lines path { stroke: #5a5a5a; }
+body[data-bare] #tree figcaption { display: none; }   /* the test tree: no move under the board */
+/* a "@gap" is a deck of cards behind the board: two grey cards peeking out above it, each a little narrower and fainter than the one in front, with a frame and hatching like a board, each set off from the
+   next by a thin line of the page colour. The board itself gets the page colour behind its 8x8 squares only (not the
+   coordinates), so the cards do not show through it. */
+figure.stacked { isolation: isolate; }
+figure.stacked > svg { background: linear-gradient(var(--body-bg), var(--body-bg)) 50% 0 / 87.9% 93% no-repeat; }
+figure.stacked > .deckcard { position: absolute; inset: 0 6% auto 6%; aspect-ratio: 1; z-index: -1; box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--muted) 70%, var(--body-bg)); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--muted) 40%, var(--body-bg)) 0 1px, color-mix(in srgb, var(--muted) 14%, var(--body-bg)) 1px 3px); box-shadow: 0 0 0 2px var(--body-bg); pointer-events: none; }   /* a frame and the hatching of the dark squares: boards, not plain sheets */
+figure.stacked > .deckcard.d0 { transform: translateY(-.55rem) scaleX(.985); opacity: .6; }
+figure.stacked > .deckcard.d1 { transform: translateY(-1.1rem) scaleX(.97); opacity: .3; }
