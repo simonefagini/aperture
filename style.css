@@ -198,7 +198,7 @@ body.study .coord { display: none; }
 .tester #debug .error { margin: 0; }
 .tester #debug .error .msg { margin-bottom: .6rem; }
 .tester #san { width: 100%; box-sizing: border-box; height: 3.2rem; padding: 0 .9rem; border: 1px solid var(--highlight-color); border-radius: .5rem; background: transparent; color: var(--text-color); font: 450 .95rem/1.4 ui-monospace, Menlo, Consolas, monospace; outline: none; }
-.tester #san::placeholder { color: var(--muted); opacity: .75; }   /* examples are grey; only what you type is in the text colour */
+.tester #san::placeholder { color: var(--muted); opacity: .8; }   /* examples are grey; only what you type is in the text colour */
 .tester #san:focus { border-color: var(--muted); }
 .tester .wrap { position: relative; }
 .tester .tools { position: absolute; top: 0; left: calc(100% - var(--b) * .0604 + .65rem);   /* the svg keeps .55 of 9.1 units empty on the right: start from the frame */ display: flex; flex-direction: column; }   /* little icons beside the top right of the board */
@@ -256,11 +256,12 @@ svg.lines { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: no
 svg.lines path { fill: none; stroke: #b9b4a8; stroke-width: 3; stroke-linecap: round; }
 :root[data-theme="dark"] svg.lines path { stroke: #5a5a5a; }
 body[data-bare] #tree figcaption { display: none; }   /* the test tree: no move under the board */
-/* a "@gap" is a deck of cards under the board: two faint boards behind it, a little crooked, without outline. The board
-   itself gets the page colour behind its 8x8 squares only (not the coordinates), so the cards do not show through it. */
+/* a "@gap" is a deck of cards behind the board: three grey cards peeking out up and to the right, each set off from the
+   next by a thin line of the page colour. The board itself gets the page colour behind its 8x8 squares only (not the
+   coordinates), so the cards do not show through it. */
 figure.stacked { isolation: isolate; }
 figure.stacked > svg { background: linear-gradient(var(--body-bg), var(--body-bg)) 50% 0 / 87.9% 93% no-repeat; }
-figure.stacked > .deckcard { position: absolute; inset: 0 6% auto 6%; aspect-ratio: 1; z-index: -1; border-radius: 1px; background: color-mix(in srgb, var(--muted) 16%, var(--body-bg)); pointer-events: none; }
-figure.stacked > .deckcard:nth-child(1) { transform: translate(-.12rem, .38rem) rotate(-.8deg); opacity: .7; }
-figure.stacked > .deckcard:nth-child(2) { transform: translate(.1rem, .2rem) rotate(.6deg); }
-figure.stacked > figcaption { margin-top: .5rem; }   /* the caption sits under the deck */
+figure.stacked > .deckcard { position: absolute; inset: 0 6% auto 6%; aspect-ratio: 1; z-index: -1; border-radius: 3px; background: color-mix(in srgb, var(--muted) 45%, var(--body-bg)); box-shadow: 0 0 0 2px var(--body-bg); pointer-events: none; }
+figure.stacked > .deckcard.d0 { transform: translate(.28rem, -.28rem); }
+figure.stacked > .deckcard.d1 { transform: translate(.56rem, -.56rem); opacity: .8; }
+figure.stacked > .deckcard.d2 { transform: translate(.84rem, -.84rem); opacity: .6; }
