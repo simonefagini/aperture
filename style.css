@@ -261,3 +261,4 @@ dialog.larger .note { max-width: var(--b); margin: .75rem auto 0; font-size: .95
 svg.lines { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
 svg.lines path { fill: none; stroke: #b9b4a8; stroke-width: 3; stroke-linecap: round; }
 :root[data-theme="dark"] svg.lines path { stroke: #5a5a5a; }
+body[data-bare] #tree figcaption { display: none; }   /* the test tree: no move under the board */
