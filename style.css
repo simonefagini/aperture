@@ -255,3 +255,9 @@ dialog.larger .note { max-width: var(--b); margin: .75rem auto 0; font-size: .95
 .aside.tiny svg { cursor: pointer; }
 .aside.tiny figcaption { font-size: 1rem; white-space: nowrap; margin-top: .2rem; }
 .expand.done, .tester .tools button.done, .ocr .tools button.done { color: #6fa83a; }   /* the card is on the clipboard */
+
+/* "data-lines": the grey line that follows the branches (drawLines in tree.js) */
+#tree > .kids { position: relative; isolation: isolate; }
+svg.lines { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
+svg.lines path { fill: none; stroke: #b9b4a8; stroke-width: 3; stroke-linecap: round; }
+:root[data-theme="dark"] svg.lines path { stroke: #5a5a5a; }

@@ -182,14 +182,45 @@ function alignParents(tree) {
   const mains = [...tree.querySelectorAll(".block > .main")];
   mains.forEach(m => m.style.transform = "");
   const mid = r => r.left + r.width / 2;
+  const k = tree.firstElementChild ? tree.firstElementChild.getBoundingClientRect().width / tree.firstElementChild.offsetWidth || 1 : 1;   // a zoomed tree: the transform is in its own pixels
   for (const main of mains.reverse()) {
     const kids = main.parentElement.querySelector(":scope > .kids");
     if (!kids || !kids.children.length) continue;
     const first = kids.firstElementChild.querySelector(":scope > .main").getBoundingClientRect();
     const last = kids.lastElementChild.querySelector(":scope > .main").getBoundingClientRect();
     const dx = (mid(first) + mid(last)) / 2 - mid(main.getBoundingClientRect());
-    if (Math.abs(dx) > .5) main.style.transform = `translateX(${dx}px)`;
+    if (Math.abs(dx) > .5) main.style.transform = `translateX(${dx / k}px)`;
   }
+}
+
+// "data-lines": a grey line follows the branches. From a board it goes down to the middle of the gap, runs sideways over
+// its replies and drops to each of them. Drawn in an svg inside the (possibly zoomed) tree, in that tree's own pixels.
+function drawLines(tree) {
+  const kids = tree.querySelector(":scope > .kids");
+  if (!kids) return;
+  kids.querySelector(":scope > svg.lines")?.remove();
+  const o = kids.getBoundingClientRect(), k = (o.width / kids.offsetWidth) || 1;   // 1 unless the tree is zoomed
+  const at = r => ({ l: (r.left - o.left) / k, r: (r.right - o.left) / k, t: (r.top - o.top) / k, b: (r.bottom - o.top) / k });
+  let d = "";
+  for (const block of kids.querySelectorAll(".block")) {
+    const sub = block.querySelector(":scope > .kids");
+    if (!sub) continue;
+    const from = block.querySelector(":scope > .main > figure:not(.aside)");
+    const p = at(from.getBoundingClientRect()), px = (p.l + p.r) / 2;
+    const ends = [...sub.children].map(c => at(c.querySelector(":scope > .main > figure:not(.aside)").getBoundingClientRect()));
+    const xs = ends.map(e => (e.l + e.r) / 2), top = Math.min(...ends.map(e => e.t));
+    const y = (p.b + top) / 2;
+    d += `M${px} ${p.b}V${y}`;
+    if (Math.min(...xs) < px - .5 || Math.max(...xs) > px + .5) d += `M${Math.min(px, ...xs)} ${y}H${Math.max(px, ...xs)}`;
+    ends.forEach((e, i) => d += `M${xs[i]} ${y}V${e.t}`);
+  }
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", "lines");
+  svg.setAttribute("width", kids.offsetWidth); svg.setAttribute("height", kids.offsetHeight);
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", d);
+  svg.appendChild(path);
+  kids.prepend(svg);
 }
 
 // Comments stand beside their board; where a branch puts that near the edge of the screen they would be clipped, or
@@ -333,14 +364,18 @@ async function main() {
   if ("bare" in document.body.dataset) (function strip(n) { n.comment = ""; n.asides = []; n.children.forEach(strip); })(root);
   NOTES = root.notes; FLIPPED = root.side === "black";
   document.getElementById("tree").appendChild(row(root.children, root.side === "black"));   // "@side black" draws every board from Black's side
-  fitNotes();
+  const zoom = parseFloat(document.body.dataset.zoom);   // "data-zoom": the tree starts smaller, to see its shape
+  if (zoom) document.querySelector("#tree > .kids").style.zoom = zoom;
+  const lines = "lines" in document.body.dataset;
+  const relayout = () => { fitNotes(); if (lines) drawLines(document.getElementById("tree")); };
+  relayout();
   const centreFirst = () => {   // start with the first board in the middle of the screen
     const first = document.querySelector("#tree figure"), t = document.getElementById("tree");
     if (first && t.scrollWidth > t.clientWidth) { const r = first.getBoundingClientRect(), b = t.getBoundingClientRect(); t.scrollLeft += r.left + r.width / 2 - (b.left + b.width / 2); }
   };
   centreFirst();
-  addEventListener("resize", fitNotes);
-  document.fonts?.ready.then(() => { fitNotes(); centreFirst(); });   // the font changes the comments' size, so measure again
+  addEventListener("resize", relayout);
+  document.fonts?.ready.then(() => { relayout(); centreFirst(); });   // the font changes the comments' size, so measure again
   enableKeys();
 }
 
