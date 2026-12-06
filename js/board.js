@@ -9,7 +9,7 @@ const MARK_COLORS = { G: "#15781b", R: "#d03a3a", Y: "#e68f00", B: "#1d56c0" };
 const EMPTY_FEN = "8/8/8/8/8/8/8/8 w - - 0 1";
 // an error that knows the offending token (and which occurrence of it), so the page can point at it
 const fail = (message, token, occurrence = 0) => Object.assign(new Error(message), { token, occurrence });
-const FADED_ARROW = 0.4;   // the opacity of an arrow marked "A" at the end ([%cal Rg4d1A]); the others are drawn at 0.72
+const FADED_ARROW = 0.3;   // the opacity of an arrow marked "A" at the end ([%cal Rg4d1A]); the others are drawn at 0.72
 const ARROW_START = 0.35;   // how far from the centre of its square an arrow starts (0 = the centre, 0.5 = the edge); the tip is on the centre of the target
 const GLYPHS = ["!", "?", "!!", "??", "!?", "?!", "$7"];   // as in PGN: good, mistake, brilliant, blunder, interesting, dubious, and $7 = forced move (NAG 7)
 // badges on the board, in the top right corner of the square the move went to (Lichess / chess.com style)
