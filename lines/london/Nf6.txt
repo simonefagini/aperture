@@ -1,0 +1,73 @@
+# London System: 1…Nf6 setups (Grünfeld, King's Indian, Queen's Indian / Nimzo, Benoni). Every line is one board: all the moves from the start, SAN.
+# Sources: https://lichess.org/study/2EaSmZtz (chapters "London vs KID/Grunfeld", "London vs Benoni"); video chapters 7, 8, 10; lines checked with Stockfish. TEMPORARY TREE: comments to be written.
+@side white
+@preview 1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2
+
+1. d4 Nf6
+1. d4 Nf6 2. Bf4
+
+
+
+1. d4 Nf6 2. Bf4 g6
+1. d4 Nf6 2. Bf4 g6 3. e3
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2
+
+
+
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. h3
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. h3 Nbd7
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. h3 Nbd7 7. O-O
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. h3 Nbd7 7. O-O Qe8
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. h3 Nbd7 7. O-O Qe8 8. c4
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. h3 Nbd7 7. O-O Qe8 8. c4 e5
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. h3 Nbd7 7. O-O Qe8 8. c4 e5 9. Bh2
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. h3 Nbd7 7. O-O Qe8 8. c4 e5 9. Bh2 Qe7 10. Nc3 e4 11. Nd2
+~ 1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d6 6. h3 Nbd7 7. O-O Qe8 8. c3 e5 9. Bh2 Qe7 10. Nbd2 e4
+@empty
+
+
+
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d5
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d5 6. O-O
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d5 6. O-O c5
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d5 6. O-O c5 7. c3
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d5 6. O-O c5 7. c3 Nc6 8. Nbd2 Qb6
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d5 6. O-O c5 7. c3 Nc6 8. Nbd2 Qb6 9. Qb3
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 d5 6. O-O c5 7. c3 Nc6 8. Nbd2 Qb6 9. Qb3 c4 10. Qxb6 axb6
+@empty
+
+
+
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 Nc6
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 Nc6 6. h3
+1. d4 Nf6 2. Bf4 g6 3. e3 Bg7 4. Nf3 O-O 5. Be2 Nc6 6. h3 d6 7. Nc3
+@empty
+
+
+
+1. d4 Nf6 2. Bf4 e6
+1. d4 Nf6 2. Bf4 e6 3. e3
+1. d4 Nf6 2. Bf4 e6 3. e3 b6
+1. d4 Nf6 2. Bf4 e6 3. e3 b6 4. Nf3 Bb7
+1. d4 Nf6 2. Bf4 e6 3. e3 b6 4. Nf3 Bb7 5. h3
+1. d4 Nf6 2. Bf4 e6 3. e3 b6 4. Nf3 Bb7 5. h3 Be7 6. Bd3 O-O 7. O-O c5 8. c3
+@empty
+
+
+
+1. d4 Nf6 2. Bf4 e6 3. e3 Bb4+
+1. d4 Nf6 2. Bf4 e6 3. e3 Bb4+ 4. c3
+~ 1. d4 Nf6 2. Bf4 e6 3. e3 Bb4+ 4. Nd2
+@empty
+
+
+
+1. d4 Nf6 2. Bf4 c5
+1. d4 Nf6 2. Bf4 c5 3. d5
+1. d4 Nf6 2. Bf4 c5 3. d5 d6 4. Nc3
+~ 1. d4 Nf6 2. Bf4 c5 3. c3 Qb6 4. Qb3 Qxb3 5. axb3 cxd4 6. cxd4 Nc6 7. Nf3 e6 8. Nc3
+@empty
