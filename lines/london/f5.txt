@@ -5,7 +5,8 @@
 
 # NOTE 1…f5: Black grabs e4 at once, the square White wants for the e3–e4 break and for a knight.
 # NOTE Also kingside space and an unbalanced game. Price: no development, and Black's king is weaker (e8–h5 diagonal, holes on e6 and e5).
-1. d4 f5 #{**Dutch Defence.**}
+1. d4 f5
+#{**Dutch Defence.**}
 # NOTE 2.Bf4: the London works fine here (+0.5). The engine's top choices are 2.Bg5 or 2.c4, but no need to leave the system.
 1. d4 f5 2. Bf4
 1. d4 f5 2. Bf4 Nf6
@@ -18,7 +19,8 @@
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3
 # NOTE Classical: …e6, …Be7, …O-O. Black's plan is …Qe8 then …Qh5 (or …Qg6) with a kingside attack, sometimes …f4.
 # NOTE White: normal London (Bd3, Nbd2, h3, O-O). Bd3 also eyes the f5 pawn; the e4 break needs preparing (Nbd2 + Qe2 or c4 first).
-1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 #{**Classical Dutch setup.**}
+1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7
+#{**Classical Dutch setup.**}
 # NOTE 6.Nbd2: supports e4 and can trade a knight that lands on e4. Engine: 6…c5 or 6…b6, then 7.h3 (+0.3).
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 5. Bd3 O-O 6. Nbd2
 @empty
@@ -27,7 +29,8 @@
 
 # NOTE Stonewall: pawns f5–e6–d5 (+ …c6, …Bd6). Iron grip on e4, knight to e4, then a kingside attack.
 # NOTE Its weaknesses: the e5 hole (no Black pawn can cover it), the bad c8 bishop locked behind e6, and the dark squares if the Bd6 disappears.
-1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 #{**Stonewall setup.**}
+1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5
+#{**Stonewall setup.**}
 # NOTE 5.Bd3 (+0.8): controls e4 and f5. If …Bd6, trade it.
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 5. Bd3
 # NOTE 6.Bxd6: takes Black's only good bishop; what is left is the bad c8 bishop and weak dark squares (e5!). Plan: Ne5, O-O, c4.
@@ -40,7 +43,8 @@
 
 # NOTE Leningrad: …g6, …Bg7, …O-O, …d6, then …e5 (often after …Qe8 or …Nc6). A King's Indian with the f-pawn on f5.
 # NOTE White: same plan as vs the KID — h3 so the bishop can drop to h2 when …e5 comes, and c4 for space.
-1. d4 f5 2. Bf4 Nf6 3. e3 g6 #{**Leningrad setup.**}
+1. d4 f5 2. Bf4 Nf6 3. e3 g6
+#{**Leningrad setup.**}
 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7
 # NOTE 7.h3: Bh2 is ready for …e5. Engine: 7…Nc6 or 7…Kh8 8.Bh2 (+0.2).
 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O d6 7. h3
