@@ -21,7 +21,7 @@
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 {**Stonewall setup.**}
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 5. Bd3
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 5. Bd3 Bd6 6. Bxd6
-~ 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 5. Ne5
+#~ 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 5. Ne5
 @empty
 
 
@@ -30,13 +30,13 @@
 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7
 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O d6 7. h3
 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O d6 7. h3 Qe8 8. c4
-~ 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7 5. c4
+#~ 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7 5. c4
 @empty
 
 
 
 1. d4 f5 2. Bf4 Nf6 3. e3 h6
 1. d4 f5 2. Bf4 Nf6 3. e3 h6 4. Bg3
-~ 1. d4 f5 2. Bf4 Nf6 3. Nd2 h6 4. e3 g5 5. Bg3 Bg7 6. h4
-~~ 1. d4 f5 2. Bf4 Nf6 3. e3 g5? 4. Bxg5
+#~ 1. d4 f5 2. Bf4 Nf6 3. Nd2 h6 4. e3 g5 5. Bg3 Bg7 6. h4
+#~~ 1. d4 f5 2. Bf4 Nf6 3. e3 g5? 4. Bxg5
 @empty
