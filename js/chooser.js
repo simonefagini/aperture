@@ -9,6 +9,8 @@ const OPENINGS = {
       { name: "2...c5 (Steinitz Countergambit)", page: "london-c5.html", file: "../lines/london/c5.txt" },
       { name: "Bf5 setups", page: "london-bf5.html", file: "../lines/london/bf5.txt" },
       { name: "Bg4 setups", page: "london-bg4.html", file: "../lines/london/bg4.txt" },
+      { name: "1...Nf6 setups", page: "london-nf6.html", file: "../lines/london/Nf6.txt" },
+      { name: "1...f5 (Dutch)", page: "london-f5.html", file: "../lines/london/f5.txt" },
     ],
   },
   traps: {
