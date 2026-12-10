@@ -3,40 +3,61 @@
 @side white
 @preview 1. d4 f5 2. Bf4 Nf6 3. e3
 
+# NOTE 1…f5: Black grabs e4 at once, the square White wants for the e3–e4 break and for a knight.
+# NOTE Also kingside space and an unbalanced game. Price: no development, and Black's king is weaker (e8–h5 diagonal, holes on e6 and e5).
 1. d4 f5 {**Dutch Defence.**}
+# NOTE 2.Bf4: the London works fine here (+0.5). The engine's top choices are 2.Bg5 or 2.c4, but no need to leave the system.
 1. d4 f5 2. Bf4
 1. d4 f5 2. Bf4 Nf6
+# NOTE 3.e3: normal setup. Watch …Ne4: e4 is Black's outpost in every Dutch. Answer it with Nbd2 (trade it) or Bd3 + f3.
 1. d4 f5 2. Bf4 Nf6 3. e3
 
 
 
 1. d4 f5 2. Bf4 Nf6 3. e3 e6
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3
+# NOTE Classical: …e6, …Be7, …O-O. Black's plan is …Qe8 then …Qh5 (or …Qg6) with a kingside attack, sometimes …f4.
+# NOTE White: normal London (Bd3, Nbd2, h3, O-O). Bd3 also eyes the f5 pawn; the e4 break needs preparing (Nbd2 + Qe2 or c4 first).
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 {**Classical Dutch setup.**}
+# NOTE 6.Nbd2: supports e4 and can trade a knight that lands on e4. Engine: 6…c5 or 6…b6, then 7.h3 (+0.3).
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 Be7 5. Bd3 O-O 6. Nbd2
 @empty
 
 
 
+# NOTE Stonewall: pawns f5–e6–d5 (+ …c6, …Bd6). Iron grip on e4, knight to e4, then a kingside attack.
+# NOTE Its weaknesses: the e5 hole (no Black pawn can cover it), the bad c8 bishop locked behind e6, and the dark squares if the Bd6 disappears.
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 {**Stonewall setup.**}
+# NOTE 5.Bd3 (+0.8): controls e4 and f5. If …Bd6, trade it.
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 5. Bd3
+# NOTE 6.Bxd6: takes Black's only good bishop; what is left is the bad c8 bishop and weak dark squares (e5!). Plan: Ne5, O-O, c4.
 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 5. Bd3 Bd6 6. Bxd6
+# NOTE (side board) 5.Ne5: occupies the e5 hole straight away (+0.4). Same idea, different order.
 #~ 1. d4 f5 2. Bf4 Nf6 3. e3 e6 4. Nf3 d5 5. Ne5
 @empty
 
 
 
+# NOTE Leningrad: …g6, …Bg7, …O-O, …d6, then …e5 (often after …Qe8 or …Nc6). A King's Indian with the f-pawn on f5.
+# NOTE White: same plan as vs the KID — h3 so the bishop can drop to h2 when …e5 comes, and c4 for space.
 1. d4 f5 2. Bf4 Nf6 3. e3 g6 {**Leningrad setup.**}
 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7
+# NOTE 7.h3: Bh2 is ready for …e5. Engine: 7…Nc6 or 7…Kh8 8.Bh2 (+0.2).
 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O d6 7. h3
+# NOTE 8.c4 (+0.4): space on the queenside while Black prepares …e5; then Nc3.
 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7 5. Be2 O-O 6. O-O d6 7. h3 Qe8 8. c4
+# NOTE (side board) 5.c4 (+0.5): c4 straight away, before castling.
 #~ 1. d4 f5 2. Bf4 Nf6 3. e3 g6 4. Nf3 Bg7 5. c4
 @empty
 
 
 
+# NOTE 3…h6: Black wants …g5 to chase the Bf4. Ambitious but loosening: the kingside pawns become targets.
 1. d4 f5 2. Bf4 Nf6 3. e3 h6
+# NOTE 4.Bg3 (+0.8): step aside before …g5. If …g5 comes anyway, h4! hits it (see side board).
 1. d4 f5 2. Bf4 Nf6 3. e3 h6 4. Bg3
+# NOTE (side board, your 20 Nov game) 6.h4! (+0.8): the overextended g5 pawn is attacked; …g4 leaves holes, hxg5 opens the h-file.
 #~ 1. d4 f5 2. Bf4 Nf6 3. Nd2 h6 4. e3 g5 5. Bg3 Bg7 6. h4
+# NOTE (side board) 3…g5? just drops the pawn: 4.Bxg5 (+2.7).
 #~~ 1. d4 f5 2. Bf4 Nf6 3. e3 g5? 4. Bxg5
 @empty
